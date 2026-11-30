@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796029624645,
+ "updated": 1796029630646,
  "years": {
   "2026": {
    "cfg": {
@@ -2485,6 +2485,13 @@
          "score": null,
          "training": true,
          "t": 1795995951809
+        },
+        {
+         "id": "mx31o17rnxw",
+         "date": "2026-11-30",
+         "score": null,
+         "holiday": true,
+         "t": 1796029626663
         }
        ],
        "issues": [
@@ -2717,6 +2724,13 @@
          "score": null,
          "training": true,
          "t": 1795995951809
+        },
+        {
+         "id": "mx31o17rshq",
+         "date": "2026-11-30",
+         "score": null,
+         "holiday": true,
+         "t": 1796029626663
         }
        ],
        "issues": [
@@ -2935,6 +2949,13 @@
          "score": null,
          "training": true,
          "t": 1795995951809
+        },
+        {
+         "id": "mx31o17ru62",
+         "date": "2026-11-30",
+         "score": null,
+         "holiday": true,
+         "t": 1796029626663
         }
        ],
        "issues": [
