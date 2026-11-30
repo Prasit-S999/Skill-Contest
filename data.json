@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796029630646,
+ "updated": 1796029811610,
  "years": {
   "2026": {
    "cfg": {
@@ -281,6 +281,13 @@
          "t": 1795995898749
         },
         {
+         "id": "mx31qzocih0",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029764636
+        },
+        {
          "id": "mx31nmwtgds",
          "date": "2026-11-30",
          "score": null,
@@ -527,6 +534,13 @@
          "t": 1795995898750
         },
         {
+         "id": "mx31qzoccjm",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029764636
+        },
+        {
          "id": "mx31nmwu3ab",
          "date": "2026-11-30",
          "score": null,
@@ -750,6 +764,13 @@
          "score": null,
          "training": true,
          "t": 1795995898751
+        },
+        {
+         "id": "mx31qzoceag",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029764636
         },
         {
          "id": "mx31nmwuqhw",
@@ -1021,6 +1042,13 @@
          "t": 1795995915932
         },
         {
+         "id": "mx31r33qym8",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029769078
+        },
+        {
          "id": "mx31ns5a31r",
          "date": "2026-11-30",
          "score": null,
@@ -1267,6 +1295,13 @@
          "t": 1795995915932
         },
         {
+         "id": "mx31r33qihm",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029769078
+        },
+        {
          "id": "mx31ns5an5a",
          "date": "2026-11-30",
          "score": null,
@@ -1490,6 +1525,13 @@
          "score": null,
          "training": true,
          "t": 1795995915932
+        },
+        {
+         "id": "mx31r33qmxx",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029769078
         },
         {
          "id": "mx31ns5azkm",
@@ -1761,6 +1803,13 @@
          "t": 1795995932068
         },
         {
+         "id": "mx31r5ycmg0",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029772773
+        },
+        {
          "id": "mx31nwkg70y",
          "date": "2026-11-30",
          "score": null,
@@ -1993,6 +2042,13 @@
          "t": 1795995932068
         },
         {
+         "id": "mx31r5ydwco",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029772773
+        },
+        {
          "id": "mx31nwkg0cz",
          "date": "2026-11-30",
          "score": null,
@@ -2216,6 +2272,13 @@
          "score": null,
          "training": true,
          "t": 1795995932068
+        },
+        {
+         "id": "mx31r5ydxp5",
+         "date": "2026-11-30",
+         "score": null,
+         "training": true,
+         "t": 1796029772773
         },
         {
          "id": "mx31nwkg7ln",
@@ -2487,6 +2550,13 @@
          "t": 1795995951809
         },
         {
+         "id": "mx31r886w3z",
+         "date": "2026-11-30",
+         "score": null,
+         "holiday": true,
+         "t": 1796029775718
+        },
+        {
          "id": "mx31o17rnxw",
          "date": "2026-11-30",
          "score": null,
@@ -2726,6 +2796,13 @@
          "t": 1795995951809
         },
         {
+         "id": "mx31r886389",
+         "date": "2026-11-30",
+         "score": null,
+         "holiday": true,
+         "t": 1796029775718
+        },
+        {
          "id": "mx31o17rshq",
          "date": "2026-11-30",
          "score": null,
@@ -2949,6 +3026,13 @@
          "score": null,
          "training": true,
          "t": 1795995951809
+        },
+        {
+         "id": "mx31r886bss",
+         "date": "2026-11-30",
+         "score": null,
+         "holiday": true,
+         "t": 1796029775718
         },
         {
          "id": "mx31o17ru62",
