@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796029811610,
+ "updated": 1796124914519,
  "years": {
   "2026": {
    "cfg": {
@@ -293,6 +293,13 @@
          "score": null,
          "training": true,
          "t": 1796029608125
+        },
+        {
+         "id": "mx4mea6omf6",
+         "date": "2026-12-01",
+         "score": null,
+         "training": true,
+         "t": 1796124909840
         }
        ],
        "issues": [
@@ -546,6 +553,13 @@
          "score": null,
          "training": true,
          "t": 1796029608126
+        },
+        {
+         "id": "mx4mea6odu0",
+         "date": "2026-12-01",
+         "score": null,
+         "training": true,
+         "t": 1796124909840
         }
        ],
        "issues": [
@@ -778,6 +792,13 @@
          "score": null,
          "training": true,
          "t": 1796029608126
+        },
+        {
+         "id": "mx4mea6o934",
+         "date": "2026-12-01",
+         "score": null,
+         "training": true,
+         "t": 1796124909840
         }
        ],
        "issues": [
@@ -1054,6 +1075,13 @@
          "score": null,
          "training": true,
          "t": 1796029614910
+        },
+        {
+         "id": "mx4med919et",
+         "date": "2026-12-01",
+         "score": null,
+         "holiday": true,
+         "t": 1796124913813
         }
        ],
        "issues": [
@@ -1307,6 +1335,13 @@
          "score": null,
          "training": true,
          "t": 1796029614910
+        },
+        {
+         "id": "mx4med91t40",
+         "date": "2026-12-01",
+         "score": null,
+         "holiday": true,
+         "t": 1796124913813
         }
        ],
        "issues": [
@@ -1539,6 +1574,13 @@
          "score": null,
          "training": true,
          "t": 1796029614910
+        },
+        {
+         "id": "mx4med91o5b",
+         "date": "2026-12-01",
+         "score": null,
+         "holiday": true,
+         "t": 1796124913813
         }
        ],
        "issues": [
