@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796205723493,
+ "updated": 1796205730996,
  "years": {
   "2026": {
    "cfg": {
@@ -2796,7 +2796,7 @@
        "issues": [
         {
          "id": "mwwwu7eieel",
-         "date": "2026-12-01",
+         "date": "2026-12-02",
          "problem": "เขียน Counter Up - Down ไม่คล่อง",
          "counter": "ฝึกให้ใช้งาน Counter เพิ่มเติม",
          "pic": "Prasit"
