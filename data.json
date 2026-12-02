@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796177111377,
+ "updated": 1796177212772,
  "years": {
   "2026": {
    "cfg": {
@@ -833,7 +833,7 @@
         {
          "id": "mx5hh19lf1d",
          "date": "2026-12-02",
-         "problem": "",
+         "problem": "bending angel E2-E3 Dip -1",
          "counter": "",
          "pic": "prasit-s999/Skill-Contest"
         }
