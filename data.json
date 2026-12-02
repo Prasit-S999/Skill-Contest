@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796176816835,
+ "updated": 1796176862849,
  "years": {
   "2026": {
    "cfg": {
@@ -822,6 +822,13 @@
          "problem": "ทำ Clearance ไม่ดี",
          "counter": "ฝึกการใช้ตะไบ",
          "pic": "Attapon"
+        },
+        {
+         "id": "mx5hbq66ddl",
+         "date": "2026-12-02",
+         "problem": "",
+         "counter": "",
+         "pic": ""
         }
        ]
       }
