@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796177103125,
+ "updated": 1796177111377,
  "years": {
   "2026": {
    "cfg": {
@@ -828,7 +828,14 @@
          "date": "2026-12-02",
          "problem": "clearance งานตะไบ -3 (เวลาน้อย)",
          "counter": "ฝึกขั้นตอนเลื่อยให้ชิดเส้น layout เพื่อลดเวลาในการตะไบเข้า Jig",
-         "pic": ""
+         "pic": "attapon"
+        },
+        {
+         "id": "mx5hh19lf1d",
+         "date": "2026-12-02",
+         "problem": "",
+         "counter": "",
+         "pic": "prasit-s999/Skill-Contest"
         }
        ]
       }
