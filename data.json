@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796177212772,
+ "updated": 1796177288106,
  "years": {
   "2026": {
    "cfg": {
@@ -834,7 +834,7 @@
          "id": "mx5hh19lf1d",
          "date": "2026-12-02",
          "problem": "bending angel E2-E3 Dip -1",
-         "counter": "",
+         "counter": "ขั้นตอนงานพับ ตรวจสอบมุมทั้ง 2ด้านให้มั่นใจก่อนถอดชิ้นงาน",
          "pic": "prasit-s999/Skill-Contest"
         }
        ]
