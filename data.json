@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796546092164,
+ "updated": 1796546104668,
  "years": {
   "2026": {
    "cfg": {
@@ -972,7 +972,7 @@
         {
          "id": "mxbl5ksm566",
          "date": "2026-12-06",
-         "problem": "",
+         "problem": "4S ไม่ทัน",
          "counter": "",
          "pic": "prasit-s999/Skill-Contest"
         }
