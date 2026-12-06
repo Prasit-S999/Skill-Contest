@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796543828755,
+ "updated": 1796543924645,
  "years": {
   "2026": {
    "cfg": {
@@ -2507,7 +2507,7 @@
         {
          "id": "mxbjt2nohlk",
          "date": "2026-12-06",
-         "problem": "",
+         "problem": "Slag ขอบแวนเชื่อม และsocket ขัดไม่สะอาด",
          "counter": "",
          "pic": ""
         }
