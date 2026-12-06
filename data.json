@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796543605861,
+ "updated": 1796543617966,
  "years": {
   "2026": {
    "cfg": {
@@ -960,7 +960,7 @@
          "date": "2026-12-06",
          "problem": "Pin hold 8.00mm [GO] ไม่เข้า",
          "counter": "เพิ่มเวลาในการคว้านรู",
-         "pic": "prasit-s999/Skill-Contest"
+         "pic": "attapon"
         }
        ]
       }
