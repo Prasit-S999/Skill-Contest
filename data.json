@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796543501857,
+ "updated": 1796543540585,
  "years": {
   "2026": {
    "cfg": {
@@ -958,7 +958,7 @@
         {
          "id": "mxbjlzi9emp",
          "date": "2026-12-06",
-         "problem": "",
+         "problem": "Pin hold 8.00mm [GO] ไม่เข้า",
          "counter": "",
          "pic": "prasit-s999/Skill-Contest"
         }
