@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796545321867,
+ "updated": 1796545351224,
  "years": {
   "2026": {
    "cfg": {
@@ -3457,7 +3457,7 @@
         {
          "id": "mxbkp3de3y9",
          "date": "2026-12-06",
-         "problem": "",
+         "problem": "Repair จุดต่อแนว socket",
          "counter": "",
          "pic": ""
         }
