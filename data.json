@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796543472033,
+ "updated": 1796543494786,
  "years": {
   "2026": {
    "cfg": {
@@ -662,7 +662,7 @@
          "date": "2026-12-06",
          "problem": "Bead convexity ความนูนของแนวเชื่อม",
          "counter": "ควบคุมการเดินแนวเชื่อมให้สม่ำเสมอ",
-         "pic": ""
+         "pic": "attapon"
         }
        ]
       },
@@ -954,6 +954,13 @@
          "problem": "ระยะรู 25.40mm -1",
          "counter": "แก้ไขที่การตอกนำศูนย์ ",
          "pic": "attapon"
+        },
+        {
+         "id": "mxbjlzi9emp",
+         "date": "2026-12-06",
+         "problem": "",
+         "counter": "",
+         "pic": "prasit-s999/Skill-Contest"
         }
        ]
       }
