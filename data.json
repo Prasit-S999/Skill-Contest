@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796544833796,
+ "updated": 1796544844652,
  "years": {
   "2026": {
    "cfg": {
@@ -3128,6 +3128,13 @@
          "score": null,
          "training": true,
          "t": 1796544829796
+        },
+        {
+         "id": "mxbkeudn5i7",
+         "date": "2026-12-06",
+         "score": null,
+         "training": true,
+         "t": 1796544840011
         }
        ],
        "issues": [
@@ -3409,6 +3416,13 @@
          "score": null,
          "holiday": true,
          "t": 1796544821304
+        },
+        {
+         "id": "mxbkeudn6vo",
+         "date": "2026-12-06",
+         "score": null,
+         "training": true,
+         "t": 1796544840011
         }
        ],
        "issues": [
@@ -3418,6 +3432,13 @@
          "problem": "แนวเชื่อมเล็ก",
          "counter": "ให้ฝึกเดินแนวเชื่อมช้าลง",
          "pic": "Attapon"
+        },
+        {
+         "id": "mxbkexbotqg",
+         "date": "2026-12-06",
+         "problem": "",
+         "counter": "",
+         "pic": ""
         }
        ]
       },
@@ -3676,6 +3697,13 @@
          "score": null,
          "holiday": true,
          "t": 1796544821304
+        },
+        {
+         "id": "mxbkeudn3yu",
+         "date": "2026-12-06",
+         "score": null,
+         "training": true,
+         "t": 1796544840011
         }
        ],
        "issues": [
