@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796544057922,
+ "updated": 1796544097584,
  "years": {
   "2026": {
    "cfg": {
@@ -2514,7 +2514,7 @@
         {
          "id": "mxbjxzdnbj0",
          "date": "2026-12-06",
-         "problem": "",
+         "problem": "Bead convexity แนวไม่นูนจุดด้านท้ายก่อนจบแนว",
          "counter": "",
          "pic": ""
         }
