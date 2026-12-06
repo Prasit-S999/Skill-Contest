@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796546082855,
+ "updated": 1796546092164,
  "years": {
   "2026": {
    "cfg": {
@@ -968,6 +968,13 @@
          "problem": "Pin hold 8.00mm [GO] ไม่เข้า",
          "counter": "เพิ่มเวลาในการใช้สว่านคว้านรู ",
          "pic": "attapon"
+        },
+        {
+         "id": "mxbl5ksm566",
+         "date": "2026-12-06",
+         "problem": "",
+         "counter": "",
+         "pic": "prasit-s999/Skill-Contest"
         }
        ]
       }
