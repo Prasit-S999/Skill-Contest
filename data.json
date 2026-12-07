@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796546212156,
+ "updated": 1796610691028,
  "years": {
   "2026": {
    "cfg": {
@@ -1284,6 +1284,13 @@
          "score": null,
          "holiday": true,
          "t": 1796543760775
+        },
+        {
+         "id": "mxcnm87hb6l",
+         "date": "2026-12-07",
+         "score": null,
+         "training": true,
+         "t": 1796610689549
         }
        ],
        "issues": [
@@ -1586,6 +1593,13 @@
          "score": null,
          "holiday": true,
          "t": 1796543760775
+        },
+        {
+         "id": "mxcnm87hl1j",
+         "date": "2026-12-07",
+         "score": null,
+         "training": true,
+         "t": 1796610689549
         }
        ],
        "issues": [
@@ -1881,6 +1895,13 @@
          "score": null,
          "holiday": true,
          "t": 1796543760775
+        },
+        {
+         "id": "mxcnm87hbp4",
+         "date": "2026-12-07",
+         "score": null,
+         "training": true,
+         "t": 1796610689549
         }
        ],
        "issues": [
@@ -2213,6 +2234,13 @@
          "score": null,
          "holiday": true,
          "t": 1796543803315
+        },
+        {
+         "id": "mxcnm5vyx7c",
+         "date": "2026-12-07",
+         "score": null,
+         "holiday": true,
+         "t": 1796610686542
         }
        ],
        "issues": [
@@ -2501,6 +2529,13 @@
          "score": null,
          "holiday": true,
          "t": 1796543803315
+        },
+        {
+         "id": "mxcnm5vy2li",
+         "date": "2026-12-07",
+         "score": null,
+         "holiday": true,
+         "t": 1796610686542
         }
        ],
        "issues": [
@@ -2796,6 +2831,13 @@
          "score": null,
          "holiday": true,
          "t": 1796543803315
+        },
+        {
+         "id": "mxcnm5vyjv8",
+         "date": "2026-12-07",
+         "score": null,
+         "holiday": true,
+         "t": 1796610686542
         }
        ],
        "issues": [
@@ -3142,6 +3184,13 @@
          "score": null,
          "training": true,
          "t": 1796544840011
+        },
+        {
+         "id": "mxcnm2ucwtx",
+         "date": "2026-12-07",
+         "score": null,
+         "training": true,
+         "t": 1796610682596
         }
        ],
        "issues": [
@@ -3430,6 +3479,13 @@
          "score": null,
          "training": true,
          "t": 1796544840011
+        },
+        {
+         "id": "mxcnm2uc9v2",
+         "date": "2026-12-07",
+         "score": null,
+         "training": true,
+         "t": 1796610682596
         }
        ],
        "issues": [
@@ -3732,6 +3788,13 @@
          "score": null,
          "training": true,
          "t": 1796544840011
+        },
+        {
+         "id": "mxcnm2uc4ec",
+         "date": "2026-12-07",
+         "score": null,
+         "training": true,
+         "t": 1796610682596
         }
        ],
        "issues": [
