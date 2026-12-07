@@ -62,7 +62,8 @@ td.l,th.l{text-align:left}
 .chip.trs{background:#6b7280;border-color:#6b7280;color:#fff}.chip.trs b{color:#fff}
 .entry button.tgl{background:#fff;color:var(--ink);border:1px solid #6b7280}.entry button.tgl.on{background:#6b7280;color:#fff}.ce{width:62px!important;padding:1px 4px!important;font-weight:700;text-align:center;border:1px solid transparent!important;background:transparent!important}.ce:hover,.ce:focus{border-color:#cfd4dc!important;background:#fff!important}.entries .chip{display:inline-flex;align-items:center;gap:2px}
 .entry label.all{display:inline-flex;gap:5px;align-items:center;font-size:14px;cursor:pointer}.entry label.all[hidden]{display:none}.entry label.all input{width:auto}
-.entry button.tgl.hol{border-color:#d97706;color:#b45309}.entry button.tgl.hol.on{background:#d97706;border-color:#d97706;color:#fff}.chip.hol{background:#d97706;border-color:#d97706;color:#fff}.chip.hol b{color:#fff}.entry input:disabled{background:#e5e7eb;font-size:13px!important;font-weight:400!important}
+.entry button.tgl.hol{border-color:#d97706;color:#b45309}.entry button.tgl.hol.on{background:#d97706;border-color:#d97706;color:#fff}.chip.hol{background:#d97706;border-color:#d97706;color:#fff}.chip.hol b{color:#fff}.entry input.ntin{flex:1 1 220px;min-width:160px;width:auto}.entry input.ntin[hidden]{display:none}.cn{width:140px!important;padding:1px 6px!important;font-size:12px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.18)!important;color:#fff!important}.cn::placeholder{color:#ffffffcc}.cn:focus{background:#fff!important;color:var(--ink)!important}ul.nlist{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13px}ul.nlist li{overflow-wrap:anywhere}.nt{display:inline-block;background:#6b7280;color:#fff;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700}.nt.h{background:#d97706}
+.entry input:disabled{background:#e5e7eb;font-size:13px!important;font-weight:400!important}
 .entry button,.btn{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;padding:5px 14px}
 
 .btn.ghost{background:transparent;color:var(--blue)}
@@ -314,6 +315,7 @@ function okScore(k,x){
   return true}
 function defDate(){const p=ui.y+'-'+String(ui.r+1).padStart(2,'0');return ui.dt&&ui.dt.startsWith(p)?ui.dt:today().startsWith(p)?today():p+'-01'}
 function trainDays(sc){const t={};[...sc].sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training)t[s.date]='T';else if(s.holiday)t[s.date]='H';else delete t[s.date]});return t}
+function trainNotes(sc){const t={};[...sc].sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)t[s.date]=(s.note||'').trim();else delete t[s.date]});return t}
 function latest(sc){const m={};[...sc].sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)delete m[s.date];else m[s.date]=s.score});return m}
 
 function chart(pts,ds,min,max,target,tr){
@@ -326,7 +328,7 @@ function chart(pts,ds,min,max,target,tr){
 
 
   const tgt=`<line class="tg" x1="${L}" x2="${W-R}" y1="${Yv(target)}" y2="${Yv(target)}"/><text class="ax" x="${W-R}" y="${Yv(target)-4}" text-anchor="end" style="fill:var(--ink);font-size:11px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">Target ${target}</text>`;
-  const tbs=(tr||[]).map(o=>{const i=o.i,hol=o.t==='H',lb=hol?'Holiday':'Training',cy=T+(H-B-T)/2;return{r:`<rect x="${X(i)-gw/n/2+1}" y="${T}" width="${gw/n-2}" height="${H-B-T}" fill="${hol?'#d97706':'#6b7280'}"><title>${fmt(ds[i].date)}: ${lb}</title></rect>`,t:`<text x="${X(i)}" y="${cy}" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${X(i)} ${cy})" style="pointer-events:none">${lb}</text>`}});
+  const tbs=(tr||[]).map(o=>{const i=o.i,hol=o.t==='H',lb=hol?'Holiday':'Training',nn=o.n||'',sh=nn.length>16?nn.slice(0,15)+'…':nn,full=nn?lb+' · '+sh:lb,cy=T+(H-B-T)/2;return{r:`<rect x="${X(i)-gw/n/2+1}" y="${T}" width="${gw/n-2}" height="${H-B-T}" fill="${hol?'#d97706':'#6b7280'}"><title>${fmt(ds[i].date)}: ${lb}${nn?' — '+esc(nn):''}</title></rect>`,t:`<text x="${X(i)}" y="${cy}" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${X(i)} ${cy})" style="pointer-events:none">${esc(full)}</text>`}});
   const tbR=tbs.map(x=>x.r).join(''),tbT=tbs.map(x=>x.t).join('');
   const line=pts.map((p,k)=>(k?'L':'M')+X(p.i)+' '+Yv(p.y)).join(' ');
   const dots=pts.map(p=>`<circle class="pt ${p.y>=target?'ok':''}" cx="${X(p.i)}" cy="${Yv(p.y)}" r="4.5"><title>${fmt(p.date)}: ${p.y}</title></circle><text class="ax" x="${X(p.i)}" y="${Yv(p.y)-8}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${p.y}</text>`).join('');
@@ -343,19 +345,20 @@ function sumTbl(title,k,a){
 function stCard(k,a,ds){
   const c=Y().cfg.st[k],s=a.st[k],by=latest(s.scores),a0=ds[0].date,a1=ds[ds.length-1].date;
   const pts=ds.map((d,i)=>by[d.date]!=null?{i,y:by[d.date],date:d.date}:null).filter(Boolean);
-  const td=trainDays(s.scores),trIdx=ds.map((d,i)=>td[d.date]&&by[d.date]==null?{i,t:td[d.date]}:null).filter(Boolean);
+  const td=trainDays(s.scores),tn=trainNotes(s.scores),trIdx=ds.map((d,i)=>td[d.date]&&by[d.date]==null?{i,t:td[d.date],n:tn[d.date]||''}:null).filter(Boolean);
+  const nlist=trIdx.filter(o=>o.n).map(o=>`<li><b>${fmt(ds[o.i].date).slice(0,5)}</b> <span class="nt ${o.t==='H'?'h':''}">${o.t==='H'?'Holiday':'Training'}</span> ${esc(o.n)}</li>`).join('');
   const ys=pts.map(p=>p.y),last=ys[ys.length-1];
   const stats=ys.length?`<span class="chip ${last>=c.target?'ok':'bad'}">ล่าสุด <b>${last}</b></span><span class="chip">สูงสุด <b>${Math.max(...ys)}</b></span><span class="chip">เฉลี่ย <b>${(ys.reduce((x,y)=>x+y,0)/ys.length).toFixed(1)}</b></span><span class="chip">ถึงเป้า <b>${ys.filter(v=>v>=c.target).length}/${ys.length}</b> วัน</span>`:'<span class="hint">ยังไม่มีคะแนนในรอบนี้</span>';
   const mine=s.scores.filter(x=>x.date>=a0&&x.date<=a1).sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.t||0)-(x.t||0));
-  const ents=edit?`<div class="entries noprint">${mine.map(x=>`<span class="chip ${x.training?'trs':x.holiday?'hol':''}">${x.date.slice(8)}/${x.date.slice(5,7)} · ${x.training?'<b>Training</b>':x.holiday?'<b>Holiday</b>':`<input class="ce" type="number" step="any" inputmode="decimal" data-ce="${k}.${x.id}" value="${x.score}" aria-label="แก้คะแนน">`}${edit?` <button class="x" data-a="delsc" data-k="${k}" data-id="${x.id}" title="ลบ">✕</button>`:''}</span>`).join('')}</div>`:'';
-  const form=edit?`<div class="entry noprint"><b>ลงคะแนน</b>${dateIn(`id="dt-${k}"`,defDateK(k))}<input type="number" step="any" inputmode="decimal" id="sc-${k}" placeholder="คะแนน"><button type="button" class="tgl" data-a="trtoggle" data-k="${k}" id="tr-${k}" aria-pressed="false" title="ช่วงฝึกซ้อม ยังไม่เก็บคะแนน">Training</button><button type="button" class="tgl hol" data-a="trtoggle" data-k="${k}" id="hl-${k}" aria-pressed="false" title="วันหยุด ไม่มีการฝึกซ้อม">Holiday</button><label class="all" id="al-${k}" hidden><input type="checkbox" id="all-${k}" checked> ใช้กับทั้ง 3 สถานี</label><button data-a="addsc" data-k="${k}">บันทึก</button></div>`:'';
+  const ents=edit?`<div class="entries noprint">${mine.map(x=>`<span class="chip ${x.training?'trs':x.holiday?'hol':''}">${x.date.slice(8)}/${x.date.slice(5,7)} · ${x.training||x.holiday?`<b>${x.training?'Training':'Holiday'}</b> <input class="cn" type="text" maxlength="120" data-cn="${k}.${x.id}" value="${esc(x.note||'')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ">`:`<input class="ce" type="number" step="any" inputmode="decimal" data-ce="${k}.${x.id}" value="${x.score}" aria-label="แก้คะแนน">`}${edit?` <button class="x" data-a="delsc" data-k="${k}" data-id="${x.id}" title="ลบ">✕</button>`:''}</span>`).join('')}</div>`:'';
+  const form=edit?`<div class="entry noprint"><b>ลงคะแนน</b>${dateIn(`id="dt-${k}"`,defDateK(k))}<input type="number" step="any" inputmode="decimal" id="sc-${k}" placeholder="คะแนน"><button type="button" class="tgl" data-a="trtoggle" data-k="${k}" id="tr-${k}" aria-pressed="false" title="ช่วงฝึกซ้อม ยังไม่เก็บคะแนน">Training</button><button type="button" class="tgl hol" data-a="trtoggle" data-k="${k}" id="hl-${k}" aria-pressed="false" title="วันหยุด ไม่มีการฝึกซ้อม">Holiday</button><input type="text" class="ntin" id="nt-${k}" maxlength="120" placeholder="หมายเหตุ เช่น ติดภารกิจอื่น (ไม่บังคับ)" hidden><label class="all" id="al-${k}" hidden><input type="checkbox" id="all-${k}" checked> ใช้กับทั้ง 3 สถานี</label><button data-a="addsc" data-k="${k}">บันทึก</button></div>`:'';
   const iss=s.issues.filter(x=>x.date>=a0&&x.date<=a1).sort((x,y)=>x.date<y.date?-1:1);
   const ir=iss.map(x=>`<tr class="ir ${ui.ro[x.id]?'open':''}" data-iid="${x.id}"><td data-lbl="DATE">${edit?`${dateIn(`data-i="${k}.${x.id}.date"`,x.date)}`:fmt(x.date)+'<i class="chev"></i>'}</td><td data-lbl="PROBLEM (จุดที่ถูกตัดคะแนน)">${edit?`<textarea data-i="${k}.${x.id}.problem">${esc(x.problem)}</textarea>`:esc(x.problem)}</td><td data-lbl="COUNTERMEASURE (วิธีแก้ไข)">${edit?`<textarea data-i="${k}.${x.id}.counter">${esc(x.counter)}</textarea>`:esc(x.counter)}</td><td data-lbl="PIC">${edit?`<input data-i="${k}.${x.id}.pic" value="${esc(x.pic)}">`:esc(x.pic)}</td>${edit?`<td class="d noprint"><button class="x" data-a="deliss" data-k="${k}" data-id="${x.id}" aria-label="ลบรายการ">✕</button></td>`:''}</tr>`).join('');
   const nI=iss.length,io=ui.io[k]!==undefined?ui.io[k]:nI<=2,col=!edit&&nI>0&&!io,allO=nI>0&&iss.every(x=>ui.ro[x.id]);
   const ctrl=!edit&&nI>0?`<button type="button" class="isbtn noprint" data-a="istog" data-k="${k}" aria-expanded="${!col}"><span>จุดที่ถูกตัดคะแนน (${nI} รายการ)</span><i>▾</i></button>${nI>1?`<button type="button" class="isall noprint" data-a="isall" data-k="${k}">${allO?'ย่อรายละเอียดทั้งหมด':'ดูรายละเอียดทั้งหมด'}</button>`:''}`:'';
   return`<section class="card st"><div class="sthead"><h3>${edit?`<input data-cfg="${k}.name" value="${esc(c.name)}" class="nm">`:esc(c.name)}</h3>
   <div class="meta"><label>MUS 2025 ${edit?`<input data-s="${k}.mus" placeholder="เช่น 38 คะแนน" value="${esc(s.mus)}">`:`<b>${esc(s.mus)||'ยังไม่ระบุ'}</b>`}</label><label>Winner Cross Plant ${edit?`<input data-s="${k}.winner" placeholder="เช่น ชื่อ / คะแนน" value="${esc(s.winner)}">`:`<b>${esc(s.winner)||'ยังไม่ระบุ'}</b>`}</label><label>Target ${edit?`<input type="number" data-cfg="${k}.target" data-r="1" value="${c.target}">`:`<b>${c.target}</b>`}</label>${edit?`<label>กราฟต่ำสุด<input type="number" data-cfg="${k}.min" data-r="1" value="${c.min}"></label><label>เต็ม<input type="number" data-cfg="${k}.max" data-r="1" value="${c.max}"></label>`:''}</div></div>
-  <div class="stats">${stats}${trIdx.some(o=>o.t==='T')?`<span class="chip trs">Training <b>${trIdx.filter(o=>o.t==='T').length}</b> วัน</span>`:''}${trIdx.some(o=>o.t==='H')?`<span class="chip hol">Holiday <b>${trIdx.filter(o=>o.t==='H').length}</b> วัน</span>`:''}</div><div class="stb"><div class="chw">${chart(pts,ds,c.min,c.max,c.target,trIdx)}${form}${ents}</div><div class="isw ${col?'isc':''}">
+  <div class="stats">${stats}${trIdx.some(o=>o.t==='T')?`<span class="chip trs">Training <b>${trIdx.filter(o=>o.t==='T').length}</b> วัน</span>`:''}${trIdx.some(o=>o.t==='H')?`<span class="chip hol">Holiday <b>${trIdx.filter(o=>o.t==='H').length}</b> วัน</span>`:''}</div>${nlist?`<ul class="nlist">${nlist}</ul>`:''}<div class="stb"><div class="chw">${chart(pts,ds,c.min,c.max,c.target,trIdx)}${form}${ents}</div><div class="isw ${col?'isc':''}">
   ${ctrl}<table class="iss${edit?'':' v'}"><tr><th>DATE</th><th>PROBLEM (จุดที่ถูกตัดคะแนน)</th><th>COUNTERMEASURE (วิธีแก้ไข)</th><th>PIC</th>${edit?'<th class="noprint"></th>':''}</tr>${ir||`<tr><td colspan="${edit?5:4}" class="empty">ยังไม่มีรายการ</td></tr>`}</table>
   ${edit?`<p class="noprint"><button class="btn ghost" data-a="addiss" data-k="${k}">+ เพิ่มจุดที่ถูกตัดคะแนน</button></p>`:''}</div></div></section>`}
 
@@ -400,6 +403,7 @@ document.addEventListener('change',e=>{
     if(iso.slice(0,4)!==ui.y){alert('ปีของวันที่ไม่ตรงกับปี '+ui.y+' ที่เลือกอยู่');t.value=fmt(defDate());return}
     ui.dt=iso;ui.dts[t.id.slice(3)]=iso;t.value=fmt(iso);return}
   if(!edit||!a)return;
+  if(d.cn){const[k,id]=d.cn.split('.'),x=a.st[k].scores.find(z=>z.id===id);if(!x)return render();const v=t.value.trim().slice(0,120);if(v)x.note=v;else delete x.note;save();return render()}
   if(d.ce){const[k,id]=d.ce.split('.'),x=a.st[k].scores.find(z=>z.id===id),v=t.value;
     if(!x)return render();
     if(v===''){alert('กรุณาใส่คะแนน (ถ้าต้องการลบ ให้กด ✕)');return render()}
@@ -460,7 +464,7 @@ document.addEventListener('click',e=>{
     case'newcancel':$('#newdlg').close();break;
     case'photo':$('#photoin').value='';$('#photoin').click();break;
     case'addsc':addScore(k);break;
-    case'trtoggle':{const on=!b.classList.contains('on');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k);inp.disabled=on;if(on)inp.value='';inp.placeholder=on?'ไม่มีคะแนน':'คะแนน';$('#al-'+k).hidden=!on}break;
+    case'trtoggle':{const on=!b.classList.contains('on');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k);inp.disabled=on;if(on)inp.value='';inp.placeholder=on?'ไม่มีคะแนน':'คะแนน';$('#al-'+k).hidden=!on;const nt=$('#nt-'+k);nt.hidden=!on;if(!on)nt.value='';else nt.focus()}break;
     case'delsc':a.st[k].scores=a.st[k].scores.filter(x=>x.id!==id);save();render();break;
     case'addiss':a.st[k].issues.push({id:uid(),date:defDate(),problem:'',counter:'',pic:''});save();render();break;
     case'deliss':a.st[k].issues=a.st[k].issues.filter(x=>x.id!==id);save();render();break;
@@ -492,7 +496,7 @@ function addScore(k){
   if(!dt||(!md&&v===''))return alert('กรุณาใส่วันที่ (วว/ดด/ปปปป) และคะแนน หรือกด Training / Holiday');
   if(dt.slice(0,4)!==ui.y)return alert('ปีของวันที่ไม่ตรงกับปี '+ui.y+' ที่เลือกอยู่');
   if(!md&&!okScore(k,+v))return;
-  const all=!!md&&$('#all-'+k).checked,mk=()=>md==='T'?{id:uid(),date:dt,score:null,training:true,t:Date.now()}:md==='H'?{id:uid(),date:dt,score:null,holiday:true,t:Date.now()}:{id:uid(),date:dt,score:+v,t:Date.now()};
+  const note=md?($('#nt-'+k).value||'').trim().slice(0,120):'',all=!!md&&$('#all-'+k).checked,mk=()=>md==='T'?{id:uid(),date:dt,score:null,training:true,...(note?{note}:{}),t:Date.now()}:md==='H'?{id:uid(),date:dt,score:null,holiday:true,...(note?{note}:{}),t:Date.now()}:{id:uid(),date:dt,score:+v,t:Date.now()};
   ui.dt=dt;ui.r=+dt.slice(5,7)-1;
   (all?ST:[k]).forEach(q=>{ath().st[q].scores.push(mk());advance(q,dt)});
   save();render();
