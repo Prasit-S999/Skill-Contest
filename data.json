@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796630834031,
+ "updated": 1796630845982,
  "years": {
   "2026": {
    "cfg": {
@@ -2544,7 +2544,8 @@
          "date": "2026-12-06",
          "score": null,
          "holiday": true,
-         "t": 1796543803315
+         "t": 1796543803315,
+         "note": "Support Line"
         },
         {
          "id": "mxcnm5vy2li",
@@ -2854,7 +2855,8 @@
          "date": "2026-12-06",
          "score": null,
          "holiday": true,
-         "t": 1796543803315
+         "t": 1796543803315,
+         "note": "Support Line"
         },
         {
          "id": "mxcnm5vyjv8",
