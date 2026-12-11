@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1796988546515,
+ "updated": 1796988576108,
  "years": {
   "2026": {
    "cfg": {
@@ -2429,14 +2429,6 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1796875492164
-        },
-        {
-         "id": "mxiwkrvl30v",
-         "date": "2026-12-11",
-         "score": null,
-         "holiday": true,
-         "note": "Support Line",
-         "t": 1796988535329
         }
        ],
        "issues": [
@@ -2765,14 +2757,6 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1796875492164
-        },
-        {
-         "id": "mxiwkrvlvl4",
-         "date": "2026-12-11",
-         "score": null,
-         "holiday": true,
-         "note": "Support Line",
-         "t": 1796988535329
         }
        ],
        "issues": [
@@ -3108,14 +3092,6 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1796875492164
-        },
-        {
-         "id": "mxiwkrvlbc7",
-         "date": "2026-12-11",
-         "score": null,
-         "holiday": true,
-         "note": "Support Line",
-         "t": 1796988535329
         }
        ],
        "issues": [
