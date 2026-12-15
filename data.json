@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797333094498,
+ "updated": 1797333249532,
  "years": {
   "2026": {
    "cfg": {
@@ -21,7 +21,7 @@
       "name": "Plate Making",
       "target": 24,
       "max": 25,
-      "min": 0
+      "min": 15
      }
     },
     "overall": {
