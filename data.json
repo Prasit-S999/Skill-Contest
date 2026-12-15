@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797240495638,
+ "updated": 1797332947246,
  "years": {
   "2026": {
    "cfg": {
@@ -397,6 +397,13 @@
          "score": null,
          "training": true,
          "t": 1797240387511
+        },
+        {
+         "id": "mxollxieccu",
+         "date": "2026-12-15",
+         "score": null,
+         "training": true,
+         "t": 1797332910566
         }
        ],
        "issues": [
@@ -1513,6 +1520,13 @@
          "score": null,
          "training": true,
          "t": 1797240460878
+        },
+        {
+         "id": "mxolm53ovun",
+         "date": "2026-12-15",
+         "score": null,
+         "holiday": true,
+         "t": 1797332920404
         }
        ],
        "issues": [
@@ -1880,6 +1894,13 @@
          "score": null,
          "training": true,
          "t": 1797240460878
+        },
+        {
+         "id": "mxolm53oi7k",
+         "date": "2026-12-15",
+         "score": null,
+         "holiday": true,
+         "t": 1797332920404
         }
        ],
        "issues": [
@@ -2233,6 +2254,13 @@
          "score": null,
          "training": true,
          "t": 1797240460878
+        },
+        {
+         "id": "mxolm53ocog",
+         "date": "2026-12-15",
+         "score": null,
+         "holiday": true,
+         "t": 1797332920404
         }
        ],
        "issues": [
@@ -2636,6 +2664,14 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1797240479855
+        },
+        {
+         "id": "mxolmcki8ys",
+         "date": "2026-12-15",
+         "score": null,
+         "holiday": true,
+         "note": "Support Line",
+         "t": 1797332930082
         }
        ],
        "issues": [
@@ -2995,6 +3031,14 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1797240479856
+        },
+        {
+         "id": "mxolmcki0fw",
+         "date": "2026-12-15",
+         "score": null,
+         "holiday": true,
+         "note": "Support Line",
+         "t": 1797332930082
         }
        ],
        "issues": [
@@ -3361,6 +3405,14 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1797240479856
+        },
+        {
+         "id": "mxolmckitcb",
+         "date": "2026-12-15",
+         "score": null,
+         "holiday": true,
+         "note": "Support Line",
+         "t": 1797332930082
         }
        ],
        "issues": [
@@ -3764,6 +3816,13 @@
          "score": null,
          "training": true,
          "t": 1797240490846
+        },
+        {
+         "id": "mxolmhcsgfb",
+         "date": "2026-12-15",
+         "score": null,
+         "training": true,
+         "t": 1797332936284
         }
        ],
        "issues": [
@@ -4109,6 +4168,13 @@
          "score": null,
          "training": true,
          "t": 1797240490846
+        },
+        {
+         "id": "mxolmhcsxfi",
+         "date": "2026-12-15",
+         "score": null,
+         "training": true,
+         "t": 1797332936284
         }
        ],
        "issues": [
@@ -4468,6 +4534,13 @@
          "score": null,
          "training": true,
          "t": 1797240490846
+        },
+        {
+         "id": "mxolmhcsktq",
+         "date": "2026-12-15",
+         "score": null,
+         "training": true,
+         "t": 1797332936284
         }
        ],
        "issues": [
