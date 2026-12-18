@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797591866055,
+ "updated": 1797591881530,
  "years": {
   "2026": {
    "cfg": {
@@ -4039,6 +4039,20 @@
          "score": null,
          "training": true,
          "t": 1797417374694
+        },
+        {
+         "id": "mxsvshshedo",
+         "date": "2026-12-17",
+         "score": null,
+         "training": true,
+         "t": 1797591877649
+        },
+        {
+         "id": "mxsvsk8p6aa",
+         "date": "2026-12-18",
+         "score": null,
+         "training": true,
+         "t": 1797591880825
         }
        ],
        "issues": [
@@ -4398,6 +4412,20 @@
          "score": null,
          "training": true,
          "t": 1797417374694
+        },
+        {
+         "id": "mxsvshshhhp",
+         "date": "2026-12-17",
+         "score": null,
+         "training": true,
+         "t": 1797591877649
+        },
+        {
+         "id": "mxsvsk8p0vl",
+         "date": "2026-12-18",
+         "score": null,
+         "training": true,
+         "t": 1797591880825
         }
        ],
        "issues": [
@@ -4771,6 +4799,20 @@
          "score": null,
          "training": true,
          "t": 1797417374694
+        },
+        {
+         "id": "mxsvshsh0au",
+         "date": "2026-12-17",
+         "score": null,
+         "training": true,
+         "t": 1797591877649
+        },
+        {
+         "id": "mxsvsk8p3b6",
+         "date": "2026-12-18",
+         "score": null,
+         "training": true,
+         "t": 1797591880825
         }
        ],
        "issues": [
