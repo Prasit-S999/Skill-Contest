@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797671201055,
+ "updated": 1797671219399,
  "years": {
   "2026": {
    "cfg": {
@@ -4958,7 +4958,7 @@
       "name": "Trouble Shooting",
       "target": 50,
       "max": 50,
-      "min": 0
+      "min": 25
      },
      "aw": {
       "name": "Arc Welding",
@@ -4970,7 +4970,7 @@
       "name": "Plate Making",
       "target": 24,
       "max": 25,
-      "min": 0
+      "min": 15
      }
     },
     "overall": {
