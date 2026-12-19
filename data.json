@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797591888703,
+ "updated": 1797664076265,
  "years": {
   "2026": {
    "cfg": {
@@ -426,6 +426,13 @@
          "score": null,
          "training": true,
          "t": 1797591760571
+        },
+        {
+         "id": "mxu2rjy2hre",
+         "date": "2026-12-19",
+         "score": null,
+         "training": true,
+         "t": 1797664057274
         }
        ],
        "issues": [
@@ -1622,6 +1629,13 @@
          "score": null,
          "training": true,
          "t": 1797591816183
+        },
+        {
+         "id": "mxu2rph6gdd",
+         "date": "2026-12-19",
+         "score": null,
+         "training": true,
+         "t": 1797664064442
         }
        ],
        "issues": [
@@ -2017,6 +2031,13 @@
          "score": null,
          "training": true,
          "t": 1797591816183
+        },
+        {
+         "id": "mxu2rph6c38",
+         "date": "2026-12-19",
+         "score": null,
+         "training": true,
+         "t": 1797664064442
         }
        ],
        "issues": [
@@ -2398,6 +2419,13 @@
          "score": null,
          "training": true,
          "t": 1797591816183
+        },
+        {
+         "id": "mxu2rph6cz2",
+         "date": "2026-12-19",
+         "score": null,
+         "training": true,
+         "t": 1797664064442
         }
        ],
        "issues": [
@@ -2833,6 +2861,14 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1797591861831
+        },
+        {
+         "id": "mxu2rvigahe",
+         "date": "2026-12-19",
+         "score": null,
+         "holiday": true,
+         "note": "Support Line",
+         "t": 1797664072264
         }
        ],
        "issues": [
@@ -3224,6 +3260,14 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1797591861831
+        },
+        {
+         "id": "mxu2rvigyvh",
+         "date": "2026-12-19",
+         "score": null,
+         "holiday": true,
+         "note": "Support Line",
+         "t": 1797664072264
         }
        ],
        "issues": [
@@ -3622,6 +3666,14 @@
          "holiday": true,
          "note": "Support Line",
          "t": 1797591861831
+        },
+        {
+         "id": "mxu2rvigd86",
+         "date": "2026-12-19",
+         "score": null,
+         "holiday": true,
+         "note": "Support Line",
+         "t": 1797664072264
         }
        ],
        "issues": [
