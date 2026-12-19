@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797664231811,
+ "updated": 1797664241846,
  "years": {
   "2026": {
    "cfg": {
@@ -4149,6 +4149,13 @@
          "problem": "Marking ปัญหาผิดจุด",
          "counter": "อธิบายและเน้นย้ำการ Marking ปัญหา",
          "pic": "Prasit "
+        },
+        {
+         "id": "mxu2vf0jm70",
+         "date": "2026-12-19",
+         "problem": "",
+         "counter": "",
+         "pic": ""
         }
        ]
       },
