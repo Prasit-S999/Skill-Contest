@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797671150471,
+ "updated": 1797671201055,
  "years": {
   "2026": {
    "cfg": {
@@ -5147,19 +5147,19 @@
      },
      "st": {
       "ts": {
-       "mus": "50",
+       "mus": "38",
        "winner": "48",
        "scores": [],
        "issues": []
       },
       "aw": {
-       "mus": "25",
+       "mus": "24",
        "winner": "22",
        "scores": [],
        "issues": []
       },
       "pm": {
-       "mus": "25",
+       "mus": "20",
        "winner": "25",
        "scores": [],
        "issues": []
@@ -5209,19 +5209,19 @@
      },
      "st": {
       "ts": {
-       "mus": "50",
+       "mus": "38",
        "winner": "48",
        "scores": [],
        "issues": []
       },
       "aw": {
-       "mus": "25",
+       "mus": "24",
        "winner": "22",
        "scores": [],
        "issues": []
       },
       "pm": {
-       "mus": "25",
+       "mus": "20",
        "winner": "25",
        "scores": [],
        "issues": []
