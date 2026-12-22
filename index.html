@@ -76,7 +76,7 @@ svg{width:100%;height:auto;display:block}
 .ax{fill:var(--mute);font-size:10px}
 .tg{stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.5}
 .ln{fill:none;stroke:var(--ink);stroke-width:2}
-.pt{fill:var(--blue)}.pt.ok{fill:var(--ok)}
+.pt{fill:var(--blue)}.pt.ok{fill:var(--ok)}.pt.pc{fill:#fff;stroke:var(--blue);stroke-width:2.2}.pt.pc.ok{stroke:var(--ok)}.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin:2px 0 0}.lgd i{font-style:normal}
 .empty{color:var(--mute);padding:10px;text-align:center}
 .iss td{text-align:left;vertical-align:top}
 .iss td.d{width:34px;padding:0;text-align:center}
@@ -335,7 +335,7 @@ function chart(pts,ds,min,max,target,tr,sim){
   const tbs=(tr||[]).map(o=>{const i=o.i,hol=o.t==='H',lb=hol?'Holiday':'Training',nn=o.n||'',sh=nn.length>24?nn.slice(0,23)+'…':nn,full=nn?sh:lb,cy=T+(H-B-T)/2;return{r:`<rect x="${X(i)-gw/n/2+1}" y="${T}" width="${gw/n-2}" height="${H-B-T}" fill="${hol?'#d97706':'#6b7280'}"><title>${fmt(ds[i].date)}: ${lb}${nn?' — '+esc(nn):''}</title></rect>`,t:`<text x="${X(i)}" y="${cy}" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${X(i)} ${cy})" style="pointer-events:none">${esc(full)}</text>`}});
   const tbR=tbs.map(x=>x.r).join(''),tbT=tbs.map(x=>x.t).join('');
   const line=pts.map((p,k)=>(k?'L':'M')+X(p.i)+' '+Yv(p.y)).join(' ');
-  const dots=pts.map(p=>`<circle class="pt ${p.y>=target?'ok':''}" cx="${X(p.i)}" cy="${Yv(p.y)}" r="4.5"><title>${fmt(p.date)}: ${p.y}</title></circle><text class="ax" x="${X(p.i)}" y="${Yv(p.y)-8}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${p.y}</text>`).join('');
+  const dots=pts.map(p=>`<circle class="pt ${p.y>=target?'ok':''}${p.c?' pc':''}" cx="${X(p.i)}" cy="${Yv(p.y)}" r="4.5"><title>${fmt(p.date)}: ${p.y}${p.c?' (รวมจากคะแนนล่าสุดของแต่ละสถานี)':''}</title></circle><text class="ax" x="${X(p.i)}" y="${Yv(p.y)-8}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${p.y}</text>`).join('');
   const sd=sim||[],dm=(x,y,r)=>`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`;
   const sline=sd.length>1?`<path d="${sd.map((p,k)=>(k?'L':'M')+X(p.i)+' '+Yv(p.y)).join(' ')}" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3"/>`:'';
   const sdots=sd.map(p=>{const x=X(p.i),r=x>W-34;return`<polygon points="${dm(x,Yv(p.y),6.5)}" fill="#0f766e" stroke="#fff" stroke-width="1.5"><title>${fmt(p.date)}: Simulation ${p.y}</title></polygon><text x="${x+(r?-10:10)}" y="${Yv(p.y)+4}" text-anchor="${r?'end':'start'}" style="fill:#0f766e;font-size:11px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">${p.y}</text>`}).join('');
@@ -372,6 +372,10 @@ function stCard(k,a,ds){
   ${ctrl}<table class="iss${edit?'':' v'}"><tr><th>DATE</th><th>PROBLEM (จุดที่ถูกตัดคะแนน)</th><th>COUNTERMEASURE (วิธีแก้ไข)</th><th>PIC</th>${edit?'<th class="noprint"></th>':''}</tr>${ir||`<tr><td colspan="${edit?5:4}" class="empty">ยังไม่มีรายการ</td></tr>`}</table>
   ${edit?`<p class="noprint"><button class="btn ghost" data-a="addiss" data-k="${k}">+ เพิ่มจุดที่ถูกตัดคะแนน</button></p>`:''}</div></div></section>`}
 
+function totSeries(maps,ds){const last=maps.map(()=>null),out=[];
+  ds.forEach((d,i)=>{let n=0;maps.forEach((m,j)=>{if(m[d.date]!=null){last[j]=m[d.date];n++}});
+    if(n&&last.every(v=>v!=null))out.push({i,date:d.date,y:last.reduce((x,y)=>x+y,0),c:n<maps.length})});
+  return out}
 function simTable(a){const y=ui.y,rows=[];
   for(let m=0;m<12;m++){const pre=y+'-'+pad2(m+1);let any=false;
     const cells=ST.map(k=>{const sc=a.st[k].scores,sb=simBy(sc),lb=latest(sc);
@@ -393,18 +397,16 @@ function render(){
   const a=ath(),app=$('#app');
   const ban=dirty&&!synced()?'<div class="banner noprint">มีข้อมูลที่แก้ไขในเครื่องนี้ แต่ยังไม่ได้อัปโหลดขึ้น GitHub — กด <b>Export</b> แล้วนำไฟล์ data.json ไปอัปโหลดทับใน repo</div>':'';
   if(!a){app.innerHTML=ban+`<div class="card empty">ปีนี้ยังไม่มีนักกีฬา ${edit?'<p style="margin:10px 0 0"><button type="button" class="btn" data-a="opennew">+ เพิ่มนักกีฬา</button></p>':'ใส่รหัสผ่านเพื่อเพิ่มข้อมูล'}</div>`;return}
-  const ds=days(),o=Y().cfg.overall,tot=[];
+  const ds=days(),o=Y().cfg.overall;
   const by=ST.map(k=>latest(a.st[k].scores));
-  ds.forEach((d,i)=>{if(by.every(m=>m[d.date]!=null))tot.push({i,date:d.date,y:by.reduce((s,m)=>s+m[d.date],0)})});
-  const sbs=ST.map(k=>simBy(a.st[k].scores)),stot=[];
-  ds.forEach((d,i)=>{if(sbs.every(m=>m[d.date]!=null))stot.push({i,date:d.date,y:sbs.reduce((s,m)=>s+m[d.date],0)})});
+  const sbs=ST.map(k=>simBy(a.st[k].scores)),tot=totSeries(by,ds),stot=totSeries(sbs,ds);
   const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
   app.innerHTML=ban+`
   <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof"><div class="photo"><img src="${ph}" alt="รูปนักกีฬา">${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
   <div class="fl">${fld('Shop','shop',a.shop)}${fld('Code','code',a.code)}${fld('ชื่อ-สกุล','name',a.name)}${fld('Position','position',a.position)}${fld('Section','section',a.section)}${fld('Depart.','depart',a.depart)}${fld('Age (ปี)','age',a.age)}${fld('Experience (ปี)','exp',a.exp)}</div></div>
   <div><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
   <h2>ประเมินผลรวม (รวม 3 สถานี) — เดือน${rname(ui.r)} ${ui.y}</h2>
-  ${tot.length||stot.length?chart(tot,ds,o.min,o.max,o.target,null,stot):'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีในวันเดียวกัน</div>'}
+  ${tot.length||stot.length?chart(tot,ds,o.min,o.max,o.target,null,stot)+`<div class="lgd"><span><i style="color:var(--blue)">●</i> ซ้อมปกติ (รวม 3 สถานี)</span>${tot.some(p=>p.c)?'<span><i style="color:var(--blue)">○</i> รวมจากคะแนนล่าสุดของแต่ละสถานี (บางสถานียังไม่มีคะแนนวันนั้น)</span>':''}${stot.length?'<span><i style="color:#0f766e">◆</i> Simulation</span>':''}</div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีแล้ว (วันที่บางสถานียังไม่มีคะแนน ใช้คะแนนล่าสุดของสถานีนั้นแทน)</div>'}
   ${edit?`<p class="hint noprint">Target รวม <input type="number" data-cfg="o.target" data-r="1" value="${o.target}" style="width:70px"> ช่วงกราฟ <input type="number" data-cfg="o.min" data-r="1" value="${o.min}" style="width:70px"> ถึง <input type="number" data-cfg="o.max" data-r="1" value="${o.max}" style="width:70px"></p>`:''}</div></div>
   ${ST.map(k=>stCard(k,a,ds)).join('')}
   ${simTable(a)}
