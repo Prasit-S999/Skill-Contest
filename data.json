@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797928173186,
+ "updated": 1797928188723,
  "years": {
   "2026": {
    "cfg": {
@@ -9,7 +9,7 @@
       "name": "Trouble Shooting",
       "target": 50,
       "max": 50,
-      "min": 25
+      "min": 0
      },
      "aw": {
       "name": "Arc Welding",
