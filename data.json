@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797928220965,
+ "updated": 1797928284421,
  "years": {
   "2026": {
    "cfg": {
@@ -1728,6 +1728,13 @@
          "score": null,
          "training": true,
          "t": 1797844872926
+        },
+        {
+         "id": "mxyg1l9xeyr",
+         "date": "2026-12-22",
+         "score": 39,
+         "sim": true,
+         "t": 1797928225269
         }
        ],
        "issues": [
@@ -2151,6 +2158,13 @@
          "score": null,
          "training": true,
          "t": 1797844872926
+        },
+        {
+         "id": "mxyg1smf7vd",
+         "date": "2026-12-22",
+         "score": 18,
+         "sim": true,
+         "t": 1797928234791
         }
        ],
        "issues": [
@@ -2553,6 +2567,13 @@
          "score": null,
          "training": true,
          "t": 1797844872926
+        },
+        {
+         "id": "mxyg1pqoo2z",
+         "date": "2026-12-22",
+         "score": 20,
+         "sim": true,
+         "t": 1797928231057
         }
        ],
        "issues": [
@@ -3011,6 +3032,13 @@
          "score": null,
          "training": true,
          "t": 1797844882899
+        },
+        {
+         "id": "mxyg22caa1g",
+         "date": "2026-12-22",
+         "score": 24,
+         "sim": true,
+         "t": 1797928247386
         }
        ],
        "issues": [
@@ -3425,6 +3453,13 @@
          "score": null,
          "training": true,
          "t": 1797844882899
+        },
+        {
+         "id": "mxyg2at9man",
+         "date": "2026-12-22",
+         "score": 15,
+         "sim": true,
+         "t": 1797928258365
         }
        ],
        "issues": [
@@ -3846,6 +3881,13 @@
          "score": null,
          "training": true,
          "t": 1797844882899
+        },
+        {
+         "id": "mxyg267hfm7",
+         "date": "2026-12-22",
+         "score": 17,
+         "sim": true,
+         "t": 1797928252397
         }
        ],
        "issues": [
@@ -4298,6 +4340,13 @@
          "score": null,
          "training": true,
          "t": 1797844889900
+        },
+        {
+         "id": "mxyg2ndnsdt",
+         "date": "2026-12-22",
+         "score": 36,
+         "sim": true,
+         "t": 1797928274651
         }
        ],
        "issues": [
@@ -5107,6 +5156,13 @@
          "score": null,
          "training": true,
          "t": 1797844889900
+        },
+        {
+         "id": "mxyg2rq6xjh",
+         "date": "2026-12-22",
+         "score": 20,
+         "sim": true,
+         "t": 1797928280286
         }
        ],
        "issues": [
