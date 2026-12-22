@@ -63,6 +63,7 @@ td.l,th.l{text-align:left}
 .entry button.tgl{background:#fff;color:var(--ink);border:1px solid #6b7280}.entry button.tgl.on{background:#6b7280;color:#fff}.ce{width:62px!important;padding:1px 4px!important;font-weight:700;text-align:center;border:1px solid transparent!important;background:transparent!important}.ce:hover,.ce:focus{border-color:#cfd4dc!important;background:#fff!important}.entries .chip{display:inline-flex;align-items:center;gap:2px}
 .entry label.all{display:inline-flex;gap:5px;align-items:center;font-size:14px;cursor:pointer}.entry label.all[hidden]{display:none}.entry label.all input{width:auto}
 .entry button.tgl.hol{border-color:#d97706;color:#b45309}.entry button.tgl.hol.on{background:#d97706;border-color:#d97706;color:#fff}.chip.hol{background:#d97706;border-color:#d97706;color:#fff}.chip.hol b{color:#fff}.entry input.ntin{flex:1 1 220px;min-width:160px;width:auto}.entry input.ntin[hidden]{display:none}.cn{width:140px!important;padding:1px 6px!important;font-size:12px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.18)!important;color:#fff!important}.cn::placeholder{color:#ffffffcc}.cn:focus{background:#fff!important;color:var(--ink)!important}ul.nlist{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13px}ul.nlist li{overflow-wrap:anywhere}.nt{display:inline-block;overflow-wrap:anywhere;background:#6b7280;color:#fff;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700}.nt.h{background:#d97706}
+.chip.real{border-color:#7c3aed;color:#6d28d9}.chip.realc{border-color:#7c3aed;background:#f5f3ff}.chip .rlk{color:#6d28d9;font-size:12px}.entry button.tgl.rl{border-color:#7c3aed;color:#6d28d9}.entry button.tgl.rl.on{background:#7c3aed;border-color:#7c3aed;color:#fff}table.cmp b.cs{color:#0f766e}table.cmp b.cr{color:#6d28d9}
 .chip.sim{border-color:#0f766e;color:#0f766e}.chip.simc{border-color:#0f766e;background:#ecfdf5}.chip .smk{color:#0f766e;font-size:12px}.entry button.tgl.sm{border-color:#0f766e;color:#0f766e}.entry button.tgl.sm.on{background:#0f766e;border-color:#0f766e;color:#fff}
 table.cmp{width:100%;min-width:620px;border-collapse:collapse}table.cmp th,table.cmp td{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line)}table.cmp td.l{text-align:left;font-weight:700}table.cmp td.up{color:var(--ok);font-weight:700}table.cmp td.dn{color:var(--bad);font-weight:700}
 .entry input:disabled{background:#e5e7eb;font-size:13px!important;font-weight:400!important}
@@ -316,13 +317,14 @@ function okScore(k,x){
   if(mx&&x>mx&&!confirm('คะแนน '+x+' เกินคะแนนเต็มของ '+c.name+' ('+mx+')\nต้องการบันทึกคะแนนนี้หรือไม่?'))return false;
   return true}
 function defDate(){const p=ui.y+'-'+String(ui.r+1).padStart(2,'0');return ui.dt&&ui.dt.startsWith(p)?ui.dt:today().startsWith(p)?today():p+'-01'}
-function trainDays(sc){const t={};[...sc].filter(x=>!x.sim).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training)t[s.date]='T';else if(s.holiday)t[s.date]='H';else delete t[s.date]});return t}
-function trainNotes(sc){const t={};[...sc].filter(x=>!x.sim).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)t[s.date]=(s.note||'').trim();else delete t[s.date]});return t}
-function simBy(sc){const m={};[...sc].filter(x=>x.sim).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(x=>{m[x.date]=x.score});return m}
+function trainDays(sc){const t={};[...sc].filter(x=>!x.sim&&!x.real).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training)t[s.date]='T';else if(s.holiday)t[s.date]='H';else delete t[s.date]});return t}
+function trainNotes(sc){const t={};[...sc].filter(x=>!x.sim&&!x.real).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)t[s.date]=(s.note||'').trim();else delete t[s.date]});return t}
+const flagBy=f=>sc=>{const m={};[...sc].filter(x=>x[f]).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(x=>{m[x.date]=x.score});return m};
+const simBy=flagBy('sim'),realBy=flagBy('real');
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-function latest(sc){const m={};[...sc].filter(x=>!x.sim).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)delete m[s.date];else m[s.date]=s.score});return m}
+function latest(sc){const m={};[...sc].filter(x=>!x.sim&&!x.real).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)delete m[s.date];else m[s.date]=s.score});return m}
 
-function chart(pts,ds,min,max,target,tr,sim){
+function chart(pts,ds,min,max,target,tr,sim,real){
   const W=720,H=236,L=34,R=8,T=24,B=34,gw=W-L-R,n=ds.length;
   const X=i=>L+(i+.5)*gw/n,Yv=v=>T+(1-(Math.min(max,Math.max(min,v))-min)/(max-min||1))*(H-T-B);
   const rg=max-min,step=rg>50?10:rg>20?5:rg>10?2:1;let g='';
@@ -336,9 +338,12 @@ function chart(pts,ds,min,max,target,tr,sim){
   const tbR=tbs.map(x=>x.r).join(''),tbT=tbs.map(x=>x.t).join('');
   const line=pts.map((p,k)=>(k?'L':'M')+X(p.i)+' '+Yv(p.y)).join(' ');
   const dots=pts.map(p=>`<circle class="pt ${p.y>=target?'ok':''}${p.c?' pc':''}" cx="${X(p.i)}" cy="${Yv(p.y)}" r="4.5"><title>${fmt(p.date)}: ${p.y}${p.c?' (รวมจากคะแนนล่าสุดของแต่ละสถานี)':''}</title></circle><text class="ax" x="${X(p.i)}" y="${Yv(p.y)-8}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${p.y}</text>`).join('');
-  const sd=sim||[],dm=(x,y,r)=>`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`;
-  const sline=sd.length>1?`<path d="${sd.map((p,k)=>(k?'L':'M')+X(p.i)+' '+Yv(p.y)).join(' ')}" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3"/>`:'';
-  const sdots=sd.map(p=>{const x=X(p.i),r=x>W-34;return`<polygon points="${dm(x,Yv(p.y),6.5)}" fill="#0f766e" stroke="#fff" stroke-width="1.5"><title>${fmt(p.date)}: Simulation ${p.y}</title></polygon><text x="${x+(r?-10:10)}" y="${Yv(p.y)+4}" text-anchor="${r?'end':'start'}" style="fill:#0f766e;font-size:11px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">${p.y}</text>`}).join('');
+  const dm=(x,y,r)=>`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`;
+  const ov=(arr,col,nm,shape)=>{arr=arr||[];const ln=arr.length>1?`<path d="${arr.map((p,k)=>(k?'L':'M')+X(p.i)+' '+Yv(p.y)).join(' ')}" fill="none" stroke="${col}" stroke-width="1.8" stroke-dasharray="${shape==='d'?'5 3':'2 3'}"/>`:'';
+    return ln+arr.map(p=>{const x=X(p.i),y=Yv(p.y),r=x>W-34,sh=shape==='d'?`<polygon points="${dm(x,y,6.5)}" fill="${col}" stroke="#fff" stroke-width="1.5"><title>${fmt(p.date)}: ${nm} ${p.y}</title></polygon>`:`<rect x="${x-5.5}" y="${y-5.5}" width="11" height="11" fill="${col}" stroke="#fff" stroke-width="1.5"><title>${fmt(p.date)}: ${nm} ${p.y}</title></rect>`;
+      const lb=shape==='d'?`<text x="${x+(r?-10:10)}" y="${y+4}" text-anchor="${r?'end':'start'}"`:`<text x="${x}" y="${y-10}" text-anchor="middle"`;
+      return sh+lb+` style="fill:${col};font-size:11px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">${p.y}</text>`}).join('')};
+  const sdots=ov(sim,'#0f766e','Simulation','d')+ov(real,'#7c3aed','แข่งขันจริง','s'),sline='';
   return`<div class="chw-scroll"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟคะแนน">${g}${tbR}${tbT}${tgt}${mid}<path class="ln" d="${line}"/>${dots}${sline}${sdots}</svg></div><div class="mhint noprint">↔ เลื่อนซ้าย-ขวาเพื่อดูกราฟเต็ม</div>`}
 
 const fld=(label,key,v,type)=>`<span>${label}</span>`+(edit?`<input data-f="${key}" ${type?`type="${type}"`:''} value="${esc(v)}" ${key==='name'||key==='code'?'data-r="1"':''}>`:`<b>${esc(v)||'–'}</b>`);
@@ -356,35 +361,34 @@ function stCard(k,a,ds){
   const nlist=trIdx.filter(o=>o.n).map(o=>`<li><b>${fmt(ds[o.i].date).slice(0,5)}</b> <span class="nt ${o.t==='H'?'h':''}" title="${o.t==='H'?'Holiday':'Training'}">${esc(o.n)}</span></li>`).join('');
   const sb=simBy(s.scores),sp=ds.map((d,i)=>sb[d.date]!=null?{i,y:sb[d.date],date:d.date}:null).filter(Boolean);
   const ys=pts.map(p=>p.y),last=ys[ys.length-1];
+  const rb=realBy(s.scores),rp=ds.map((d,i)=>rb[d.date]!=null?{i,y:rb[d.date],date:d.date}:null).filter(Boolean);
+  const rdf=rp.length&&ys.length?mean(rp.map(p=>p.y))-mean(ys):null;
+  const realStats=rp.length?`<span class="chip real">■ แข่งจริง ล่าสุด <b>${rp[rp.length-1].y}</b></span><span class="chip real">แข่งจริง เฉลี่ย <b>${mean(rp.map(p=>p.y)).toFixed(1)}</b></span>${rdf!=null?`<span class="chip ${rdf>=0?'ok':'bad'}" title="เฉลี่ยวันแข่งจริง − เฉลี่ยซ้อมปกติ">แข่งจริง − ซ้อม <b>${rdf>0?'+':''}${rdf.toFixed(1)}</b></span>`:''}`:'';
   const sdf=sp.length&&ys.length?mean(sp.map(p=>p.y))-mean(ys):null;
   const simStats=sp.length?`<span class="chip sim">◆ Sim ล่าสุด <b>${sp[sp.length-1].y}</b></span><span class="chip sim">Sim เฉลี่ย <b>${mean(sp.map(p=>p.y)).toFixed(1)}</b></span>${sdf!=null?`<span class="chip ${sdf>=0?'ok':'bad'}" title="เฉลี่ย Simulation − เฉลี่ยซ้อมปกติ">Sim − ซ้อม <b>${sdf>0?'+':''}${sdf.toFixed(1)}</b></span>`:''}`:'';
   const stats=ys.length?`<span class="chip ${last>=c.target?'ok':'bad'}">ล่าสุด <b>${last}</b></span><span class="chip">สูงสุด <b>${Math.max(...ys)}</b></span><span class="chip">เฉลี่ย <b>${(ys.reduce((x,y)=>x+y,0)/ys.length).toFixed(1)}</b></span><span class="chip">ถึงเป้า <b>${ys.filter(v=>v>=c.target).length}/${ys.length}</b> วัน</span>`:'<span class="hint">ยังไม่มีคะแนนในรอบนี้</span>';
   const mine=s.scores.filter(x=>x.date>=a0&&x.date<=a1).sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.t||0)-(x.t||0));
-  const ents=edit?`<div class="entries noprint">${mine.map(x=>`<span class="chip ${x.training?'trs':x.holiday?'hol':x.sim?'simc':''}">${x.date.slice(8)}/${x.date.slice(5,7)} · ${x.sim?'<b class="smk">◆ Sim</b> ':''}${x.training||x.holiday?`<b>${x.training?'Training':'Holiday'}</b> <input class="cn" type="text" maxlength="120" data-cn="${k}.${x.id}" value="${esc(x.note||'')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ">`:`<input class="ce" type="number" step="any" inputmode="decimal" data-ce="${k}.${x.id}" value="${x.score}" aria-label="แก้คะแนน">`}${edit?` <button class="x" data-a="delsc" data-k="${k}" data-id="${x.id}" title="ลบ">✕</button>`:''}</span>`).join('')}</div>`:'';
-  const form=edit?`<div class="entry noprint"><b>ลงคะแนน</b>${dateIn(`id="dt-${k}"`,defDateK(k))}<input type="number" step="any" inputmode="decimal" id="sc-${k}" placeholder="คะแนน"><button type="button" class="tgl" data-a="trtoggle" data-k="${k}" id="tr-${k}" aria-pressed="false" title="ช่วงฝึกซ้อม ยังไม่เก็บคะแนน">Training</button><button type="button" class="tgl hol" data-a="trtoggle" data-k="${k}" id="hl-${k}" aria-pressed="false" title="วันหยุด ไม่มีการฝึกซ้อม">Holiday</button><input type="text" class="ntin" id="nt-${k}" maxlength="120" placeholder="หมายเหตุ เช่น ติดภารกิจอื่น (ไม่บังคับ)" hidden><button type="button" class="tgl sm" data-a="trtoggle" data-k="${k}" id="sm-${k}" aria-pressed="false" title="คะแนนจากการจัด Simulation (แยกจากคะแนนซ้อมปกติ)">◆ Simulation</button><label class="all" id="al-${k}" hidden><input type="checkbox" id="all-${k}" checked> ใช้กับทั้ง 3 สถานี</label><button data-a="addsc" data-k="${k}">บันทึก</button></div>`:'';
+  const ents=edit?`<div class="entries noprint">${mine.map(x=>`<span class="chip ${x.training?'trs':x.holiday?'hol':x.sim?'simc':x.real?'realc':''}">${x.date.slice(8)}/${x.date.slice(5,7)} · ${x.sim?'<b class="smk">◆ Sim</b> ':x.real?'<b class="rlk">■ แข่งจริง</b> ':''}${x.training||x.holiday?`<b>${x.training?'Training':'Holiday'}</b> <input class="cn" type="text" maxlength="120" data-cn="${k}.${x.id}" value="${esc(x.note||'')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ">`:`<input class="ce" type="number" step="any" inputmode="decimal" data-ce="${k}.${x.id}" value="${x.score}" aria-label="แก้คะแนน">`}${edit?` <button class="x" data-a="delsc" data-k="${k}" data-id="${x.id}" title="ลบ">✕</button>`:''}</span>`).join('')}</div>`:'';
+  const form=edit?`<div class="entry noprint"><b>ลงคะแนน</b>${dateIn(`id="dt-${k}"`,defDateK(k))}<input type="number" step="any" inputmode="decimal" id="sc-${k}" placeholder="คะแนน"><button type="button" class="tgl" data-a="trtoggle" data-k="${k}" id="tr-${k}" aria-pressed="false" title="ช่วงฝึกซ้อม ยังไม่เก็บคะแนน">Training</button><button type="button" class="tgl hol" data-a="trtoggle" data-k="${k}" id="hl-${k}" aria-pressed="false" title="วันหยุด ไม่มีการฝึกซ้อม">Holiday</button><input type="text" class="ntin" id="nt-${k}" maxlength="120" placeholder="หมายเหตุ เช่น ติดภารกิจอื่น (ไม่บังคับ)" hidden><button type="button" class="tgl sm" data-a="trtoggle" data-k="${k}" id="sm-${k}" aria-pressed="false" title="คะแนนจากการจัด Simulation (แยกจากคะแนนซ้อมปกติ)">◆ Simulation</button><button type="button" class="tgl rl" data-a="trtoggle" data-k="${k}" id="rl-${k}" aria-pressed="false" title="คะแนนวันแข่งขันจริง">■ แข่งขันจริง</button><label class="all" id="al-${k}" hidden><input type="checkbox" id="all-${k}" checked> ใช้กับทั้ง 3 สถานี</label><button data-a="addsc" data-k="${k}">บันทึก</button></div>`:'';
   const iss=s.issues.filter(x=>x.date>=a0&&x.date<=a1).sort((x,y)=>x.date<y.date?-1:1);
   const ir=iss.map(x=>`<tr class="ir ${ui.ro[x.id]?'open':''}" data-iid="${x.id}"><td data-lbl="DATE">${edit?`${dateIn(`data-i="${k}.${x.id}.date"`,x.date)}`:fmt(x.date)+'<i class="chev"></i>'}</td><td data-lbl="PROBLEM (จุดที่ถูกตัดคะแนน)">${edit?`<textarea data-i="${k}.${x.id}.problem">${esc(x.problem)}</textarea>`:esc(x.problem)}</td><td data-lbl="COUNTERMEASURE (วิธีแก้ไข)">${edit?`<textarea data-i="${k}.${x.id}.counter">${esc(x.counter)}</textarea>`:esc(x.counter)}</td><td data-lbl="PIC">${edit?`<input data-i="${k}.${x.id}.pic" value="${esc(x.pic)}">`:esc(x.pic)}</td>${edit?`<td class="d noprint"><button class="x" data-a="deliss" data-k="${k}" data-id="${x.id}" aria-label="ลบรายการ">✕</button></td>`:''}</tr>`).join('');
   const nI=iss.length,io=ui.io[k]!==undefined?ui.io[k]:nI<=2,col=!edit&&nI>0&&!io,allO=nI>0&&iss.every(x=>ui.ro[x.id]);
   const ctrl=!edit&&nI>0?`<button type="button" class="isbtn noprint" data-a="istog" data-k="${k}" aria-expanded="${!col}"><span>จุดที่ถูกตัดคะแนน (${nI} รายการ)</span><i>▾</i></button>${nI>1?`<button type="button" class="isall noprint" data-a="isall" data-k="${k}">${allO?'ย่อรายละเอียดทั้งหมด':'ดูรายละเอียดทั้งหมด'}</button>`:''}`:'';
   return`<section class="card st"><div class="sthead"><h3>${edit?`<input data-cfg="${k}.name" value="${esc(c.name)}" class="nm">`:esc(c.name)}</h3>
   <div class="meta"><label>MUS 2025 ${edit?`<input data-s="${k}.mus" placeholder="เช่น 38 คะแนน" value="${esc(s.mus)}">`:`<b>${esc(s.mus)||'ยังไม่ระบุ'}</b>`}</label><label>Winner Cross Plant ${edit?`<input data-s="${k}.winner" placeholder="เช่น ชื่อ / คะแนน" value="${esc(s.winner)}">`:`<b>${esc(s.winner)||'ยังไม่ระบุ'}</b>`}</label><label>Target ${edit?`<input type="number" data-cfg="${k}.target" data-r="1" value="${c.target}">`:`<b>${c.target}</b>`}</label>${edit?`<label>กราฟต่ำสุด<input type="number" data-cfg="${k}.min" data-r="1" value="${c.min}"></label><label>เต็ม<input type="number" data-cfg="${k}.max" data-r="1" value="${c.max}"></label>`:''}</div></div>
-  <div class="stats">${stats}${simStats}${trIdx.some(o=>o.t==='T')?`<span class="chip trs">Training <b>${trIdx.filter(o=>o.t==='T').length}</b> วัน</span>`:''}${trIdx.some(o=>o.t==='H')?`<span class="chip hol">Holiday <b>${trIdx.filter(o=>o.t==='H').length}</b> วัน</span>`:''}</div>${nlist?`<ul class="nlist">${nlist}</ul>`:''}<div class="stb"><div class="chw">${chart(pts,ds,c.min,c.max,c.target,trIdx,sp)}${form}${ents}</div><div class="isw ${col?'isc':''}">
+  <div class="stats">${stats}${simStats}${realStats}${trIdx.some(o=>o.t==='T')?`<span class="chip trs">Training <b>${trIdx.filter(o=>o.t==='T').length}</b> วัน</span>`:''}${trIdx.some(o=>o.t==='H')?`<span class="chip hol">Holiday <b>${trIdx.filter(o=>o.t==='H').length}</b> วัน</span>`:''}</div>${nlist?`<ul class="nlist">${nlist}</ul>`:''}<div class="stb"><div class="chw">${chart(pts,ds,c.min,c.max,c.target,trIdx,sp,rp)}${form}${ents}</div><div class="isw ${col?'isc':''}">
   ${ctrl}<table class="iss${edit?'':' v'}"><tr><th>DATE</th><th>PROBLEM (จุดที่ถูกตัดคะแนน)</th><th>COUNTERMEASURE (วิธีแก้ไข)</th><th>PIC</th>${edit?'<th class="noprint"></th>':''}</tr>${ir||`<tr><td colspan="${edit?5:4}" class="empty">ยังไม่มีรายการ</td></tr>`}</table>
   ${edit?`<p class="noprint"><button class="btn ghost" data-a="addiss" data-k="${k}">+ เพิ่มจุดที่ถูกตัดคะแนน</button></p>`:''}</div></div></section>`}
 
-function totSeries(maps,ds){const last=maps.map(()=>null),out=[];
-  ds.forEach((d,i)=>{let n=0;maps.forEach((m,j)=>{if(m[d.date]!=null){last[j]=m[d.date];n++}});
-    if(n&&last.every(v=>v!=null))out.push({i,date:d.date,y:last.reduce((x,y)=>x+y,0),c:n<maps.length})});
-  return out}
+function totSeries(maps,ds){const out=[];ds.forEach((d,i)=>{if(maps.every(m=>m[d.date]!=null))out.push({i,date:d.date,y:maps.reduce((x,m)=>x+m[d.date],0)})});return out}
 function simTable(a){const y=ui.y,rows=[];
   for(let m=0;m<12;m++){const pre=y+'-'+pad2(m+1);let any=false;
-    const cells=ST.map(k=>{const sc=a.st[k].scores,sb=simBy(sc),lb=latest(sc);
-      const sv=Object.keys(sb).filter(d=>d.startsWith(pre)).map(d=>sb[d]),nv=Object.keys(lb).filter(d=>d.startsWith(pre)).map(d=>lb[d]);
-      if(sv.length)any=true;const as=sv.length?mean(sv):null,an=nv.length?mean(nv):null,df=as!=null&&an!=null?as-an:null;
-      return`<td>${an!=null?an.toFixed(1):'–'}</td><td>${as!=null?'<b>'+as.toFixed(1)+'</b>':'–'}</td><td class="${df==null?'':df>=0?'up':'dn'}">${df==null?'–':(df>0?'+':'')+df.toFixed(1)}</td>`}).join('');
+    const cells=ST.map(k=>{const sc=a.st[k].scores,mm=f=>{const o=f(sc);return Object.keys(o).filter(d=>d.startsWith(pre)).map(d=>o[d])},nv=mm(latest),sv=mm(simBy),rv=mm(realBy);
+      if(sv.length||rv.length)any=true;const f=v=>v.length?mean(v).toFixed(1):'–';
+      return`<td>${f(nv)}</td><td>${sv.length?'<b class="cs">'+f(sv)+'</b>':'–'}</td><td>${rv.length?'<b class="cr">'+f(rv)+'</b>':'–'}</td>`}).join('');
     if(any)rows.push(`<tr><td class="l">${rname(m)}</td>${cells}</tr>`)}
   if(!rows.length)return'';
-  return`<section class="card noprint"><h2>เปรียบเทียบคะแนนซ้อมปกติ vs Simulation — ปี ${y}</h2><div class="tblw"><table class="cmp"><tr><th rowspan="2">เดือน</th>${ST.map(k=>`<th colspan="3">${esc(Y().cfg.st[k].name)}</th>`).join('')}</tr><tr>${ST.map(()=>'<th>ซ้อม (เฉลี่ย)</th><th>Sim (เฉลี่ย)</th><th>ผลต่าง</th>').join('')}</tr>${rows.join('')}</table></div><p class="hint">ผลต่าง = Sim − ซ้อมปกติ (ติดลบ = คะแนนตอน Simulation ต่ำกว่าตอนซ้อม)</p></section>`}
+  return`<section class="card noprint"><h2>เปรียบเทียบคะแนนเฉลี่ย ซ้อมปกติ / Simulation / แข่งขันจริง — ปี ${y}</h2><div class="tblw"><table class="cmp"><tr><th rowspan="2">เดือน</th>${ST.map(k=>`<th colspan="3">${esc(Y().cfg.st[k].name)}</th>`).join('')}</tr><tr>${ST.map(()=>'<th>ซ้อม</th><th>Sim</th><th>แข่งจริง</th>').join('')}</tr>${rows.join('')}</table></div></section>`}
 function render(){
   const ys=Object.keys(D.years).sort().reverse();
   $('#ysel').innerHTML=ys.map(y=>`<option value="${y}" ${y===ui.y?'selected':''}>ปี ${y}</option>`).join('')+(edit?'<option value="__new">+ เพิ่มปีใหม่</option>':'');
@@ -399,14 +403,14 @@ function render(){
   if(!a){app.innerHTML=ban+`<div class="card empty">ปีนี้ยังไม่มีนักกีฬา ${edit?'<p style="margin:10px 0 0"><button type="button" class="btn" data-a="opennew">+ เพิ่มนักกีฬา</button></p>':'ใส่รหัสผ่านเพื่อเพิ่มข้อมูล'}</div>`;return}
   const ds=days(),o=Y().cfg.overall;
   const by=ST.map(k=>latest(a.st[k].scores));
-  const sbs=ST.map(k=>simBy(a.st[k].scores)),tot=totSeries(by,ds),stot=totSeries(sbs,ds);
+  const sbs=ST.map(k=>simBy(a.st[k].scores)),rbs=ST.map(k=>realBy(a.st[k].scores)),tot=totSeries(by,ds),stot=totSeries(sbs,ds),rtot=totSeries(rbs,ds);
   const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
   app.innerHTML=ban+`
   <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof"><div class="photo"><img src="${ph}" alt="รูปนักกีฬา">${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
   <div class="fl">${fld('Shop','shop',a.shop)}${fld('Code','code',a.code)}${fld('ชื่อ-สกุล','name',a.name)}${fld('Position','position',a.position)}${fld('Section','section',a.section)}${fld('Depart.','depart',a.depart)}${fld('Age (ปี)','age',a.age)}${fld('Experience (ปี)','exp',a.exp)}</div></div>
   <div><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
   <h2>ประเมินผลรวม (รวม 3 สถานี) — เดือน${rname(ui.r)} ${ui.y}</h2>
-  ${tot.length||stot.length?chart(tot,ds,o.min,o.max,o.target,null,stot)+`<div class="lgd"><span><i style="color:var(--blue)">●</i> ซ้อมปกติ (รวม 3 สถานี)</span>${tot.some(p=>p.c)?'<span><i style="color:var(--blue)">○</i> รวมจากคะแนนล่าสุดของแต่ละสถานี (บางสถานียังไม่มีคะแนนวันนั้น)</span>':''}${stot.length?'<span><i style="color:#0f766e">◆</i> Simulation</span>':''}</div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีแล้ว (วันที่บางสถานียังไม่มีคะแนน ใช้คะแนนล่าสุดของสถานีนั้นแทน)</div>'}
+  ${tot.length||stot.length||rtot.length?chart(tot,ds,o.min,o.max,o.target,null,stot,rtot)+`<div class="lgd"><span><i style="color:var(--blue)">●</i> คะแนนรวมซ้อมปกติ</span><span><i style="color:#0f766e">◆</i> คะแนนรวม Simulation</span><span><i style="color:#7c3aed">■</i> คะแนนรวมวันแข่งขันจริง</span></div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีในวันเดียวกัน</div>'}
   ${edit?`<p class="hint noprint">Target รวม <input type="number" data-cfg="o.target" data-r="1" value="${o.target}" style="width:70px"> ช่วงกราฟ <input type="number" data-cfg="o.min" data-r="1" value="${o.min}" style="width:70px"> ถึง <input type="number" data-cfg="o.max" data-r="1" value="${o.max}" style="width:70px"></p>`:''}</div></div>
   ${ST.map(k=>stCard(k,a,ds)).join('')}
   ${simTable(a)}
@@ -488,7 +492,7 @@ document.addEventListener('click',e=>{
     case'newcancel':$('#newdlg').close();break;
     case'photo':$('#photoin').value='';$('#photoin').click();break;
     case'addsc':addScore(k);break;
-    case'trtoggle':{const on=!b.classList.contains('on'),sm=b.id.startsWith('sm-');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k),md=on&&!sm;inp.disabled=md;if(md)inp.value='';inp.placeholder=md?'ไม่มีคะแนน':on?'คะแนน Sim':'คะแนน';$('#al-'+k).hidden=!md;const nt=$('#nt-'+k);nt.hidden=!md;if(!md)nt.value='';else nt.focus();if(sm&&on)inp.focus()}break;
+    case'trtoggle':{const on=!b.classList.contains('on'),sm=b.id.startsWith('sm-')||b.id.startsWith('rl-');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k),md=on&&!sm;inp.disabled=md;if(md)inp.value='';inp.placeholder=md?'ไม่มีคะแนน':on?(b.id.startsWith('rl-')?'คะแนนแข่งจริง':'คะแนน Sim'):'คะแนน';$('#al-'+k).hidden=!md;const nt=$('#nt-'+k);nt.hidden=!md;if(!md)nt.value='';else nt.focus();if(sm&&on)inp.focus()}break;
     case'delsc':a.st[k].scores=a.st[k].scores.filter(x=>x.id!==id);save();render();break;
     case'addiss':a.st[k].issues.push({id:uid(),date:defDate(),problem:'',counter:'',pic:''});save();render();break;
     case'deliss':a.st[k].issues=a.st[k].issues.filter(x=>x.id!==id);save();render();break;
@@ -520,7 +524,7 @@ function addScore(k){
   if(!dt||(!md&&v===''))return alert('กรุณาใส่วันที่ (วว/ดด/ปปปป) และคะแนน หรือกด Training / Holiday');
   if(dt.slice(0,4)!==ui.y)return alert('ปีของวันที่ไม่ตรงกับปี '+ui.y+' ที่เลือกอยู่');
   if(!md&&!okScore(k,+v))return;
-  const sim=!md&&$('#sm-'+k).classList.contains('on'),note=md?($('#nt-'+k).value||'').trim().slice(0,120):'',all=!!md&&$('#all-'+k).checked,mk=()=>md==='T'?{id:uid(),date:dt,score:null,training:true,...(note?{note}:{}),t:Date.now()}:md==='H'?{id:uid(),date:dt,score:null,holiday:true,...(note?{note}:{}),t:Date.now()}:{id:uid(),date:dt,score:+v,...(sim?{sim:true}:{}),t:Date.now()};
+  const sim=!md&&$('#sm-'+k).classList.contains('on'),real=!md&&$('#rl-'+k).classList.contains('on'),note=md?($('#nt-'+k).value||'').trim().slice(0,120):'',all=!!md&&$('#all-'+k).checked,mk=()=>md==='T'?{id:uid(),date:dt,score:null,training:true,...(note?{note}:{}),t:Date.now()}:md==='H'?{id:uid(),date:dt,score:null,holiday:true,...(note?{note}:{}),t:Date.now()}:{id:uid(),date:dt,score:+v,...(sim?{sim:true}:real?{real:true}:{}),t:Date.now()};
   ui.dt=dt;ui.r=+dt.slice(5,7)-1;
   (all?ST:[k]).forEach(q=>{ath().st[q].scores.push(mk());advance(q,dt)});
   save();render();
