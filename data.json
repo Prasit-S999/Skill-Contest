@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1797930734605,
+ "updated": 1797930785942,
  "years": {
   "2026": {
    "cfg": {
@@ -447,6 +447,13 @@
          "score": 18,
          "sim": true,
          "t": 1797928165829
+        },
+        {
+         "id": "mxyhjeha9j7",
+         "date": "2026-12-21",
+         "score": null,
+         "training": true,
+         "t": 1797930735886
         }
        ],
        "issues": [
