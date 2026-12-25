@@ -49,7 +49,7 @@ th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;font-size:1
 th{background:var(--blue);color:#fff;font-weight:600}
 td.l,th.l{text-align:left}
 .sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
-.sums table input{text-align:center;padding:2px}
+.sums table input{text-align:center;padding:2px 1px;width:100%;box-sizing:border-box;min-width:0}.sums table input[type=number]{-moz-appearance:textfield;appearance:textfield}.sums table input::-webkit-inner-spin-button,.sums table input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.sums td.l input{text-align:left;padding-left:4px}
 .sums caption{font-weight:700;text-align:left;padding-bottom:3px}
 .st{border-left:6px solid var(--yel)}
 .sthead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:6px}
@@ -70,7 +70,7 @@ td.l,th.l{text-align:left}
 .chip.trs{background:#6b7280;border-color:#6b7280;color:#fff}.chip.trs b{color:#fff}
 .entry button.tgl{background:#fff;color:var(--ink);border:1px solid #6b7280}.entry button.tgl.on{background:#6b7280;color:#fff}.ce{width:62px!important;padding:1px 4px!important;font-weight:700;text-align:center;border:1px solid transparent!important;background:transparent!important}.ce:hover,.ce:focus{border-color:#cfd4dc!important;background:#fff!important}.entries .chip{display:inline-flex;align-items:center;gap:2px}
 .entry label.all{display:inline-flex;gap:5px;align-items:center;font-size:14px;cursor:pointer}.entry label.all[hidden]{display:none}.entry label.all input{width:auto}
-.entry button.tgl.hol{border-color:#d97706;color:#b45309}.entry button.tgl.hol.on{background:#d97706;border-color:#d97706;color:#fff}.chip.hol{background:#d97706;border-color:#d97706;color:#fff}.chip.hol b{color:#fff}.entry input.ntin{flex:1 1 220px;min-width:160px;width:auto}.entry input.ntin[hidden]{display:none}.cn{width:140px!important;padding:1px 6px!important;font-size:12px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.18)!important;color:#fff!important}.cn::placeholder{color:#ffffffcc}.cn:focus{background:#fff!important;color:var(--ink)!important}ul.nlist{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13px}ul.nlist li{overflow-wrap:anywhere}.nt{display:inline-block;overflow-wrap:anywhere;background:#6b7280;color:#fff;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700}.nt.h{background:#d97706}
+.entry button.tgl.hol{border-color:#d97706;color:#b45309}.entry button.tgl.hol.on{background:#d97706;border-color:#d97706;color:#fff}.chip.hol{background:#d97706;border-color:#d97706;color:#fff}.chip.hol b{color:#fff}.entry input.ntin{flex:1 1 220px;min-width:160px;width:auto}.entry input.ntin[hidden]{display:none}.cn{width:200px!important;max-width:100%;padding:1px 6px!important;font-size:12px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.18)!important;color:#fff!important}.cn::placeholder{color:#ffffffcc}.cn:focus{background:#fff!important;color:var(--ink)!important}ul.nlist{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:13px}ul.nlist li{overflow-wrap:anywhere}.nt{display:inline-block;overflow-wrap:anywhere;background:#6b7280;color:#fff;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700}.nt.h{background:#d97706}
 .chip.real{border-color:#7c3aed;color:#6d28d9}.chip.realc{border-color:#7c3aed;background:#f5f3ff}.chip .rlk{color:#6d28d9;font-size:12px}.entry button.tgl.rl{border-color:#7c3aed;color:#6d28d9}.entry button.tgl.rl.on{background:#7c3aed;border-color:#7c3aed;color:#fff}table.cmp b.cs{color:#0f766e}table.cmp b.cr{color:#6d28d9}
 .chip.sim{border-color:#0f766e;color:#0f766e}.chip.simc{border-color:#0f766e;background:#ecfdf5}.chip .smk{color:#0f766e;font-size:12px}.entry button.tgl.sm{border-color:#0f766e;color:#0f766e}.entry button.tgl.sm.on{background:#0f766e;border-color:#0f766e;color:#fff}
 table.cmp{width:100%;min-width:620px;border-collapse:collapse}table.cmp th,table.cmp td{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line)}table.cmp td.l{text-align:left;font-weight:700}table.cmp td.up{color:var(--ok);font-weight:700}table.cmp td.dn{color:var(--bad);font-weight:700}
@@ -91,7 +91,7 @@ svg{width:100%;height:auto;display:block}
 .iss td.d{width:34px;padding:0;text-align:center}
 .hint{font-size:13px;color:var(--mute)}
 .mhint{display:none;font-size:12px;color:var(--mute);text-align:right;margin-top:2px}
-table.sm{table-layout:fixed}.sums td.l{white-space:nowrap}.sums td.l input{font-size:13px}.sums caption{color:var(--blue)}
+table.sm{table-layout:fixed}.sums th,.sums td{padding-left:3px;padding-right:3px}.sums th{font-size:12px;white-space:nowrap}.sums table{min-width:320px}.sums td.l{white-space:normal;overflow-wrap:anywhere;line-height:1.25;text-align:left;padding-left:5px}.sums td.l input{font-size:12px}.sums caption{color:var(--blue)}
 dialog{border:2px solid var(--bd);border-radius:12px;box-shadow:4px 4px 0 var(--sh);background:var(--card);color:var(--ink);padding:16px;max-width:420px;width:92%}
 dialog::backdrop{background:#0007}dialog select,dialog input{width:100%;font:inherit;padding:6px 8px;margin:8px 0;border:2px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
@@ -113,11 +113,12 @@ td{overflow-wrap:anywhere}.iss{table-layout:fixed}.iss td{white-space:pre-wrap}.
   html:not(.pm) #asel{order:4;flex:1 1 100%}
   html:not(.pm) header button{order:6;max-width:none;min-height:38px;padding:6px 10px;font-size:14px;flex:1 1 auto}
   html:not(.pm) #lockbtn{order:5;flex:1 1 100%}
-  html:not(.pm) .top,html:not(.pm) .sums{grid-template-columns:1fr}
+  html:not(.pm) .top,html:not(.pm) .sums{grid-template-columns:minmax(0,1fr)}html:not(.pm) .tr,html:not(.pm) .ov{min-width:0}
   html:not(.pm) .fl{gap:10px 12px}html:not(.pm) .prof{padding:12px;gap:12px}html:not(.pm) .photo{width:100px}html:not(.pm) .pimg{min-height:125px}
   html:not(.pm) .photo label{padding:6px 10px;font-size:14px}
   html:not(.pm) .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   html:not(.pm) .sums td.l{white-space:normal;line-height:1.25;font-size:13px}
+  html:not(.pm) .sums col:nth-child(1){width:46%!important}html:not(.pm) .sums col:nth-child(2){width:10%!important}html:not(.pm) .sums col:nth-child(3){width:11%!important}html:not(.pm) .sums col:nth-child(4){width:18%!important}html:not(.pm) .sums col:nth-child(5){width:15%!important}
   html:not(.pm) .sums td.l input{font-size:16px;padding:4px 6px;min-height:36px}
   html:not(.pm) table.sm th,html:not(.pm) table.sm td{padding:6px 4px;font-size:13px}
   html:not(.pm) table.sm input{padding:4px 2px;min-height:36px;font-size:16px}
@@ -177,6 +178,7 @@ html.pm,html.pm body{background:#fff;overflow:hidden}
 html.pm main{padding:0;max-width:none;margin:0;width:1527px}
 html.pm .card{box-shadow:none;margin-bottom:8px;padding:10px;border-color:#bbb}
 html.pm .st,html.pm .prof{border-left-color:var(--yel)}
+@media(max-width:900px){.prof.pe{grid-template-columns:1fr}.prof.pe .photo{width:130px;align-self:start}.prof.pe .pimg{min-height:160px}.prof.pe .fl{grid-template-columns:1fr}}
 html.pm .top{grid-template-columns:minmax(360px,450px) 1fr!important}
 html.pm .sums{grid-template-columns:1fr 1fr!important}
 html.pm .chw svg,html.pm .top svg{width:100%;height:auto}
@@ -386,7 +388,7 @@ function sumTbl(title,k,a){
   const rows=a.sum[k].map((r,i)=>{const t=num(r.plc)+num(r.plate)+num(r.weld);
     const c=f=>edit?`<input type="number" data-sum="${k}.${i}.${f}" data-r="1" value="${r[f]}">`:r[f];
     return`<tr><td class="l">${edit?`<input data-sum="${k}.${i}.l" value="${esc(r.l)}">`:esc(r.l)}</td><td>${c('plc')}</td><td>${c('plate')}</td><td>${c('weld')}</td><td><b>${t}</b></td></tr>`}).join('');
-  return`<div class="tblw"><table class="sm"><caption>${title}</caption><colgroup><col style="width:34%"><col><col><col><col></colgroup><tr><th></th><th>PLC</th><th>Plate</th><th>Welding</th><th>Total</th></tr>${rows}</table></div>`}
+  return`<div class="tblw"><table class="sm"><caption>${title}</caption><colgroup><col style="width:38%"><col style="width:12%"><col style="width:13%"><col style="width:20%"><col style="width:17%"></colgroup><tr><th></th><th>PLC</th><th>Plate</th><th>Welding</th><th>Total</th></tr>${rows}</table></div>`}
 
 function stCard(k,a,ds){
   const c=Y().cfg.st[k],s=a.st[k],by=latest(s.scores),a0=ds[0].date,a1=ds[ds.length-1].date;
@@ -399,10 +401,10 @@ function stCard(k,a,ds){
   const rdf=rp.length&&ys.length?mean(rp.map(p=>p.y))-mean(ys):null;
   const realStats=rp.length?`<span class="chip real">■ แข่งจริง ล่าสุด <b>${rp[rp.length-1].y}</b></span><span class="chip real">แข่งจริง เฉลี่ย <b>${mean(rp.map(p=>p.y)).toFixed(1)}</b></span>${rdf!=null?`<span class="chip ${rdf>=0?'ok':'bad'}" title="เฉลี่ยวันแข่งจริง − เฉลี่ยซ้อมปกติ">แข่งจริง − ซ้อม <b>${rdf>0?'+':''}${rdf.toFixed(1)}</b></span>`:''}`:'';
   const sdf=sp.length&&ys.length?mean(sp.map(p=>p.y))-mean(ys):null;
-  const simStats=sp.length?`<span class="chip sim">◆ Sim ล่าสุด <b>${sp[sp.length-1].y}</b></span><span class="chip sim">Sim เฉลี่ย <b>${mean(sp.map(p=>p.y)).toFixed(1)}</b></span>${sdf!=null?`<span class="chip ${sdf>=0?'ok':'bad'}" title="เฉลี่ย Simulation − เฉลี่ยซ้อมปกติ">Sim − ซ้อม <b>${sdf>0?'+':''}${sdf.toFixed(1)}</b></span>`:''}`:'';
+  const simStats=sp.length?`<span class="chip sim">◆ Simulation ล่าสุด <b>${sp[sp.length-1].y}</b></span><span class="chip sim">Simulation เฉลี่ย <b>${mean(sp.map(p=>p.y)).toFixed(1)}</b></span>${sdf!=null?`<span class="chip ${sdf>=0?'ok':'bad'}" title="เฉลี่ย Simulation − เฉลี่ยซ้อมปกติ">Simulation − ซ้อม <b>${sdf>0?'+':''}${sdf.toFixed(1)}</b></span>`:''}`:'';
   const stats=ys.length?`<span class="chip ${last>=c.target?'ok':'bad'}">ล่าสุด <b>${last}</b></span><span class="chip">สูงสุด <b>${Math.max(...ys)}</b></span><span class="chip">เฉลี่ย <b>${(ys.reduce((x,y)=>x+y,0)/ys.length).toFixed(1)}</b></span><span class="chip">ถึงเป้า <b>${ys.filter(v=>v>=c.target).length}/${ys.length}</b> วัน</span>`:'<span class="hint">ยังไม่มีคะแนนในรอบนี้</span>';
   const mine=s.scores.filter(x=>x.date>=a0&&x.date<=a1).sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.t||0)-(x.t||0));
-  const ents=edit?`<div class="entries noprint">${mine.map(x=>`<span class="chip ${x.training?'trs':x.holiday?'hol':x.sim?'simc':x.real?'realc':''}">${x.date.slice(8)}/${x.date.slice(5,7)} · ${x.sim?'<b class="smk">◆ Sim</b> ':x.real?'<b class="rlk">■ แข่งจริง</b> ':''}${x.training||x.holiday?`<b>${x.training?'Training':'Holiday'}</b> <input class="cn" type="text" maxlength="120" data-cn="${k}.${x.id}" value="${esc(x.note||'')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ">`:`<input class="ce" type="number" step="any" inputmode="decimal" data-ce="${k}.${x.id}" value="${x.score}" aria-label="แก้คะแนน">`}${edit?` <button class="x" data-a="delsc" data-k="${k}" data-id="${x.id}" title="ลบ">✕</button>`:''}</span>`).join('')}</div>`:'';
+  const ents=edit?`<div class="entries noprint">${mine.map(x=>`<span class="chip ${x.training?'trs':x.holiday?'hol':x.sim?'simc':x.real?'realc':''}">${x.date.slice(8)}/${x.date.slice(5,7)} · ${x.sim?'<b class="smk">◆ Simulation</b> ':x.real?'<b class="rlk">■ แข่งจริง</b> ':''}${x.training||x.holiday?`<b>${x.training?'Training':'Holiday'}</b> <input class="cn" type="text" maxlength="120" data-cn="${k}.${x.id}" value="${esc(x.note||'')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ">`:`<input class="ce" type="number" step="any" inputmode="decimal" data-ce="${k}.${x.id}" value="${x.score}" aria-label="แก้คะแนน">`}${edit?` <button class="x" data-a="delsc" data-k="${k}" data-id="${x.id}" title="ลบ">✕</button>`:''}</span>`).join('')}</div>`:'';
   const form=edit?`<div class="entry noprint"><b>ลงคะแนน</b>${dateIn(`id="dt-${k}"`,defDateK(k))}<input type="number" step="any" inputmode="decimal" id="sc-${k}" placeholder="คะแนน"><button type="button" class="tgl" data-a="trtoggle" data-k="${k}" id="tr-${k}" aria-pressed="false" title="ช่วงฝึกซ้อม ยังไม่เก็บคะแนน">Training</button><button type="button" class="tgl hol" data-a="trtoggle" data-k="${k}" id="hl-${k}" aria-pressed="false" title="วันหยุด ไม่มีการฝึกซ้อม">Holiday</button><input type="text" class="ntin" id="nt-${k}" maxlength="120" placeholder="หมายเหตุ เช่น ติดภารกิจอื่น (ไม่บังคับ)" hidden><button type="button" class="tgl sm" data-a="trtoggle" data-k="${k}" id="sm-${k}" aria-pressed="false" title="คะแนนจากการจัด Simulation (แยกจากคะแนนซ้อมปกติ)">◆ Simulation</button><button type="button" class="tgl rl" data-a="trtoggle" data-k="${k}" id="rl-${k}" aria-pressed="false" title="คะแนนวันแข่งขันจริง">■ แข่งขันจริง</button><label class="all" id="al-${k}" hidden><input type="checkbox" id="all-${k}" checked> ใช้กับทั้ง 3 สถานี</label><button data-a="addsc" data-k="${k}">บันทึก</button></div>`:'';
   const iss=s.issues.filter(x=>x.date>=a0&&x.date<=a1).sort((x,y)=>x.date<y.date?-1:1);
   const ir=iss.map(x=>`<tr class="ir ${ui.ro[x.id]?'open':''}" data-iid="${x.id}"><td data-lbl="DATE">${edit?`${dateIn(`data-i="${k}.${x.id}.date"`,x.date)}`:fmt(x.date)+'<i class="chev"></i>'}</td><td data-lbl="PROBLEM (จุดที่ถูกตัดคะแนน)">${edit?`<textarea data-i="${k}.${x.id}.problem">${esc(x.problem)}</textarea>`:esc(x.problem)}</td><td data-lbl="COUNTERMEASURE (วิธีแก้ไข)">${edit?`<textarea data-i="${k}.${x.id}.counter">${esc(x.counter)}</textarea>`:esc(x.counter)}</td><td data-lbl="PIC">${edit?`<input data-i="${k}.${x.id}.pic" value="${esc(x.pic)}">`:esc(x.pic)}</td>${edit?`<td class="d noprint"><button class="x" data-a="deliss" data-k="${k}" data-id="${x.id}" aria-label="ลบรายการ">✕</button></td>`:''}</tr>`).join('');
@@ -433,7 +435,7 @@ function simTable(a){const y=ui.y,rows=[];
       return`<td>${f(nv)}</td><td>${sv.length?'<b class="cs">'+f(sv)+'</b>':'–'}</td><td>${rv.length?'<b class="cr">'+f(rv)+'</b>':'–'}</td>`}).join('');
     if(any)rows.push(`<tr><td class="l">${rname(m)}</td>${cells}</tr>`)}
   if(!rows.length)return'';
-  return`<section class="card noprint"><h2>เปรียบเทียบคะแนนเฉลี่ย ซ้อมปกติ / Simulation / แข่งขันจริง — ปี ${y}</h2><div class="tblw"><table class="cmp"><tr><th rowspan="2">เดือน</th>${ST.map(k=>`<th colspan="3">${esc(Y().cfg.st[k].name)}</th>`).join('')}</tr><tr>${ST.map(()=>'<th>ซ้อม</th><th>Sim</th><th>แข่งจริง</th>').join('')}</tr>${rows.join('')}</table></div></section>`}
+  return`<section class="card noprint"><h2>เปรียบเทียบคะแนนเฉลี่ย ซ้อมปกติ / Simulation / แข่งขันจริง — ปี ${y}</h2><div class="tblw"><table class="cmp"><tr><th rowspan="2">เดือน</th>${ST.map(k=>`<th colspan="3">${esc(Y().cfg.st[k].name)}</th>`).join('')}</tr><tr>${ST.map(()=>'<th>ซ้อม</th><th>Simulation</th><th>แข่งจริง</th>').join('')}</tr>${rows.join('')}</table></div></section>`}
 function render(){
   const ys=Object.keys(D.years).sort().reverse();
   $('#ysel').innerHTML=ys.map(y=>`<option value="${y}" ${y===ui.y?'selected':''}>ปี ${y}</option>`).join('')+(edit?'<option value="__new">+ เพิ่มปีใหม่</option>':'');
@@ -451,7 +453,7 @@ function render(){
   const sbs=ST.map(k=>simBy(a.st[k].scores)),rbs=ST.map(k=>realBy(a.st[k].scores)),tot=totSeries(by,ds),stot=totSeries(sbs,ds),rtot=totSeries(rbs,ds);
   const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
   app.innerHTML=ban+`
-  <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof"><div class="photo"><div class="pimg"><img src="${ph}" alt="รูปนักกีฬา"></div>${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
+  <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof ${edit?'pe':''}"><div class="photo"><div class="pimg"><img src="${ph}" alt="รูปนักกีฬา"></div>${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
   <div class="fh">${fc('ชื่อ-สกุล','name',a.name,'','nm')}${fc('Position','position',a.position)}</div>
   <div class="fl">${fc('Code','code',a.code)}${fc('Shop','shop',a.shop)}${fc('Section','section',a.section)}${fc('Depart.','depart',a.depart)}${fc('Age (ปี)','age',a.age)}${fc('Experience (ปี)','exp',a.exp)}</div></div>
   <div class="tr"><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
@@ -538,7 +540,7 @@ document.addEventListener('click',e=>{
     case'newcancel':$('#newdlg').close();break;
     case'photo':$('#photoin').value='';$('#photoin').click();break;
     case'addsc':addScore(k);break;
-    case'trtoggle':{const on=!b.classList.contains('on'),sm=b.id.startsWith('sm-')||b.id.startsWith('rl-');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k),md=on&&!sm;inp.disabled=md;if(md)inp.value='';inp.placeholder=md?'ไม่มีคะแนน':on?(b.id.startsWith('rl-')?'คะแนนแข่งจริง':'คะแนน Sim'):'คะแนน';$('#al-'+k).hidden=!md;const nt=$('#nt-'+k);nt.hidden=!md;if(!md)nt.value='';else nt.focus();if(sm&&on)inp.focus()}break;
+    case'trtoggle':{const on=!b.classList.contains('on'),sm=b.id.startsWith('sm-')||b.id.startsWith('rl-');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k),md=on&&!sm;inp.disabled=md;if(md)inp.value='';inp.placeholder=md?'ไม่มีคะแนน':on?(b.id.startsWith('rl-')?'คะแนนแข่งจริง':'คะแนน Simulation'):'คะแนน';$('#al-'+k).hidden=!md;const nt=$('#nt-'+k);nt.hidden=!md;if(!md)nt.value='';else nt.focus();if(sm&&on)inp.focus()}break;
     case'delsc':a.st[k].scores=a.st[k].scores.filter(x=>x.id!==id);save();render();break;
     case'addiss':a.st[k].issues.push({id:uid(),date:defDate(),problem:'',counter:'',pic:''});save();render();break;
     case'deliss':a.st[k].issues=a.st[k].issues.filter(x=>x.id!==id);save();render();break;
