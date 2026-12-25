@@ -24,7 +24,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 .banner{background:#fdecee;color:#8a0010;border:1px solid #f3b4ba;padding:8px 12px;border-radius:8px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px var(--sh);padding:14px;margin-bottom:18px}
 .top{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px}
-.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-content:center;align-items:start;background:linear-gradient(180deg,#fff1f2 0,#fff 62%);border:1px solid #f3c4c9;border-top:5px solid var(--blue);border-radius:12px;padding:18px 16px 16px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-content:center;align-items:start;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:16px}
 .photo{width:128px}
 .photo img{width:128px;height:160px;object-fit:cover;border:1px solid var(--line);border-radius:8px;display:block;background:#ccd}
 .fh{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
@@ -33,7 +33,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 .fh .fi:not(.nm) b{font-size:14px;display:inline-block;align-self:flex-start;background:#fdecee;color:#b80016;border:1px solid #f3b4ba;border-radius:999px;padding:2px 12px}
 .fh .fi.nm b::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--blue);margin-top:6px}
 .fl .fi{border-left:3px solid #f3b4ba;padding-left:10px}.fl .fi b{font-size:15px}
-.prof .photo img{border:3px solid #fff;box-shadow:0 0 0 2px var(--blue),0 4px 12px #eb0a1e33}
+.prof .photo img{border:2px solid var(--blue)}
 .photo label{display:block;margin-top:6px;text-align:center;font-size:13px;color:var(--blue);cursor:pointer;text-decoration:underline}
 .fl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;border-top:1px dashed #f3b4ba;padding-top:14px;min-width:0}
 .fl span,.fh span{color:var(--mute);font-size:12px;letter-spacing:.02em}
@@ -175,13 +175,12 @@ html.pm header.bar,html.pm .noprint,html.pm .entry,html.pm .banner{display:none!
 html.pm,html.pm body{background:#fff;overflow:hidden}
 html.pm main{padding:0;max-width:none;margin:0;width:1527px}
 html.pm .card{box-shadow:none;margin-bottom:8px;padding:10px;border-color:#bbb}
-html.pm .top{grid-template-columns:minmax(380px,1fr) minmax(380px,1fr) 720px!important;gap:14px;align-items:stretch}
-html.pm .tr{display:contents}
+html.pm .top{grid-template-columns:minmax(300px,420px) 1fr!important}
 html.pm .prof{padding:12px;gap:10px 14px}html.pm .photo,html.pm .photo img{width:104px}html.pm .photo img{height:130px}
 html.pm .fi.nm b{font-size:18px}html.pm .fl{gap:8px 14px;padding-top:10px}
-html.pm .sums{grid-template-columns:1fr!important;gap:4px;align-content:start;align-self:start}html.pm .sums caption{padding-top:0}
-html.pm .ov{min-width:0;align-self:start}html.pm .ov h2{margin:0 0 4px}html.pm .ov .empty{text-align:left;padding:0}
-html.pm .chw svg{height:200px}html.pm .top svg{width:100%;max-width:720px;height:auto}
+html.pm .sums{grid-template-columns:1fr 1fr!important}
+html.pm .chw svg{height:200px}html.pm .top svg{height:200px}
+html.pm .top .empty{text-align:left;padding:2px 0}
 html.pm .stb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:12px;align-items:start}
 html.pm .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:22px}
 html.pm .ptitle img{width:40px;height:40px;border-radius:8px}
