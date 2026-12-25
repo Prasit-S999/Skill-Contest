@@ -23,14 +23,18 @@ header button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 main{max-width:1180px;margin:0 auto;padding:14px}
 .banner{background:#fdecee;color:#8a0010;border:1px solid #f3b4ba;padding:8px 12px;border-radius:8px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px var(--sh);padding:14px;margin-bottom:18px}
-.top{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:14px}
-.prof{display:flex;gap:14px}
-.photo{width:120px;flex:none}
-.photo img{width:120px;height:150px;object-fit:cover;border:1px solid var(--line);border-radius:4px;display:block;background:#ccd}
+.top{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-content:center;align-items:start;background:#fafafb;border:1px solid var(--line);border-radius:12px;padding:16px}
+.photo{width:128px}
+.photo img{width:128px;height:160px;object-fit:cover;border:1px solid var(--line);border-radius:8px;display:block;background:#ccd}
+.fh{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
+.fi{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fi.nm b{font-size:20px;line-height:1.3;font-weight:700;color:var(--ink)}
+.fh .fi:not(.nm) b{font-size:15px}
 .photo label{display:block;margin-top:6px;text-align:center;font-size:13px;color:var(--blue);cursor:pointer;text-decoration:underline}
-.fl{display:grid;grid-template-columns:108px 1fr;gap:4px 8px;align-items:center;flex:1;min-width:0}
-.fl span{color:var(--mute);font-size:13px}
-.fl b{font-weight:600;overflow-wrap:anywhere}
+.fl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.fl span,.fh span{color:var(--mute);font-size:12px;letter-spacing:.02em}
+.fl b,.fh b{font-weight:600;overflow-wrap:anywhere}
 input,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #cfd4dc;border-radius:6px;padding:3px 6px;width:100%;min-width:0}
 input:focus,textarea:focus{outline:2px solid #eb0a1e44;border-color:var(--blue)}
 textarea{resize:vertical;min-height:40px;field-sizing:content;overflow:hidden}
@@ -106,8 +110,7 @@ td{overflow-wrap:anywhere}.iss{table-layout:fixed}.iss td{white-space:pre-wrap}.
   html:not(.pm) header button{order:6;max-width:none;min-height:38px;padding:6px 10px;font-size:14px;flex:1 1 auto}
   html:not(.pm) #lockbtn{order:5;flex:1 1 100%}
   html:not(.pm) .top,html:not(.pm) .sums{grid-template-columns:1fr}
-  html:not(.pm) .prof{flex-direction:column;align-items:center}
-  html:not(.pm) .fl{width:100%;grid-template-columns:92px 1fr;gap:6px 8px}
+  html:not(.pm) .fl{gap:10px 12px}html:not(.pm) .prof{padding:12px;gap:12px}html:not(.pm) .photo,html:not(.pm) .photo img{width:100px}html:not(.pm) .photo img{height:125px}
   html:not(.pm) .photo label{padding:6px 10px;font-size:14px}
   html:not(.pm) .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   html:not(.pm) .sums td.l{white-space:normal;line-height:1.25;font-size:13px}
@@ -169,10 +172,13 @@ html.pm header.bar,html.pm .noprint,html.pm .entry,html.pm .banner{display:none!
 html.pm,html.pm body{background:#fff;overflow:hidden}
 html.pm main{padding:0;max-width:none;margin:0;width:1527px}
 html.pm .card{box-shadow:none;margin-bottom:8px;padding:10px;border-color:#bbb}
-html.pm .top{grid-template-columns:minmax(300px,420px) 1fr!important}
-html.pm .prof{flex-direction:row!important;align-items:flex-start!important}
-html.pm .sums{grid-template-columns:1fr 1fr!important}
-html.pm .chw svg{height:200px}html.pm .top svg{height:200px}
+html.pm .top{grid-template-columns:minmax(380px,1fr) minmax(380px,1fr) 720px!important;gap:14px;align-items:stretch}
+html.pm .tr{display:contents}
+html.pm .prof{padding:12px;gap:10px 14px}html.pm .photo,html.pm .photo img{width:104px}html.pm .photo img{height:130px}
+html.pm .fi.nm b{font-size:18px}html.pm .fl{gap:8px 14px;padding-top:10px}
+html.pm .sums{grid-template-columns:1fr!important;gap:6px;align-content:center}
+html.pm .ov{min-width:0;align-self:center}html.pm .ov h2{margin:0 0 4px}
+html.pm .chw svg{height:200px}html.pm .top svg{width:100%;max-width:720px;height:auto}
 html.pm .stb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:12px;align-items:start}
 html.pm .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:22px}
 html.pm .ptitle img{width:40px;height:40px;border-radius:8px}
@@ -370,6 +376,7 @@ function chart(pts,ds,min,max,target,tr,sim,real){
   const sline='',lbls=lbl.join('');
   return`<div class="chw-scroll"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟคะแนน">${g}${tbR}${tbT}${tgt}${mid}<path class="ln" d="${line}"/>${dots}${sline}${sdots}${lbls}</svg></div><div class="mhint noprint">↔ เลื่อนซ้าย-ขวาเพื่อดูกราฟเต็ม</div>`}
 
+const fc=(label,key,v,type,cls)=>`<div class="fi ${cls||''}">${fld(label,key,v,type)}</div>`;
 const fld=(label,key,v,type)=>`<span>${label}</span>`+(edit?`<input data-f="${key}" ${type?`type="${type}"`:''} value="${esc(v)}" ${key==='name'||key==='code'?'data-r="1"':''}>`:`<b>${esc(v)||'–'}</b>`);
 
 function sumTbl(title,k,a){
@@ -431,11 +438,12 @@ function render(){
   const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
   app.innerHTML=ban+`
   <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof"><div class="photo"><img src="${ph}" alt="รูปนักกีฬา">${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
-  <div class="fl">${fld('Shop','shop',a.shop)}${fld('Code','code',a.code)}${fld('ชื่อ-สกุล','name',a.name)}${fld('Position','position',a.position)}${fld('Section','section',a.section)}${fld('Depart.','depart',a.depart)}${fld('Age (ปี)','age',a.age)}${fld('Experience (ปี)','exp',a.exp)}</div></div>
-  <div><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
-  <h2>ประเมินผลรวม (รวม 3 สถานี) — เดือน${rname(ui.r)} ${ui.y}</h2>
+  <div class="fh">${fc('ชื่อ-สกุล','name',a.name,'','nm')}${fc('Position','position',a.position)}</div>
+  <div class="fl">${fc('Code','code',a.code)}${fc('Shop','shop',a.shop)}${fc('Section','section',a.section)}${fc('Depart.','depart',a.depart)}${fc('Age (ปี)','age',a.age)}${fc('Experience (ปี)','exp',a.exp)}</div></div>
+  <div class="tr"><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
+  <div class="ov"><h2>ประเมินผลรวม (รวม 3 สถานี) — เดือน${rname(ui.r)} ${ui.y}</h2>
   ${tot.length||stot.length||rtot.length?chart(tot,ds,o.min,o.max,o.target,null,stot,rtot)+`<div class="lgd"><span><i style="color:var(--blue)">●</i> คะแนนรวมซ้อมปกติ</span><span><i style="color:#0f766e">◆</i> คะแนนรวม Simulation</span><span><i style="color:#7c3aed">■</i> คะแนนรวมวันแข่งขันจริง</span></div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีในวันเดียวกัน</div>'}
-  ${edit?`<p class="hint noprint">Target รวม <input type="number" data-cfg="o.target" data-r="1" value="${o.target}" style="width:70px"> ช่วงกราฟ <input type="number" data-cfg="o.min" data-r="1" value="${o.min}" style="width:70px"> ถึง <input type="number" data-cfg="o.max" data-r="1" value="${o.max}" style="width:70px"></p>`:''}</div></div>
+  ${edit?`<p class="hint noprint">Target รวม <input type="number" data-cfg="o.target" data-r="1" value="${o.target}" style="width:70px"> ช่วงกราฟ <input type="number" data-cfg="o.min" data-r="1" value="${o.min}" style="width:70px"> ถึง <input type="number" data-cfg="o.max" data-r="1" value="${o.max}" style="width:70px"></p>`:''}</div></div></div>
   ${ST.map(k=>stCard(k,a,ds)).join('')}
   ${simTable(a)}
   ${edit?`<p class="noprint"><button class="btn ghost" data-a="delath">ลบนักกีฬาคนนี้</button> <button class="btn ghost" data-a="pw">เปลี่ยนรหัสผ่าน</button></p>`:''}`;
