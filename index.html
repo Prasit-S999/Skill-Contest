@@ -24,7 +24,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 .banner{background:#fdecee;color:#8a0010;border:1px solid #f3b4ba;padding:8px 12px;border-radius:8px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px var(--sh);padding:14px;margin-bottom:18px}
 .top{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px}
-.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-content:center;align-items:start;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:16px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-content:center;align-items:start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:12px;padding:16px}
 .photo{width:128px}
 .photo img{width:128px;height:160px;object-fit:cover;border:1px solid var(--line);border-radius:8px;display:block;background:#ccd}
 .fh{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
@@ -33,7 +33,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 .fh .fi:not(.nm) b{font-size:14px;display:inline-block;align-self:flex-start;background:#fdecee;color:#b80016;border:1px solid #f3b4ba;border-radius:999px;padding:2px 12px}
 .fh .fi.nm b::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--blue);margin-top:6px}
 .fl .fi{border-left:3px solid #f3b4ba;padding-left:10px}.fl .fi b{font-size:15px}
-.prof .photo img{border:2px solid var(--blue)}
+.prof .photo img{border:1px solid var(--line)}
 .photo label{display:block;margin-top:6px;text-align:center;font-size:13px;color:var(--blue);cursor:pointer;text-decoration:underline}
 .fl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;border-top:1px dashed #f3b4ba;padding-top:14px;min-width:0}
 .fl span,.fh span{color:var(--mute);font-size:12px;letter-spacing:.02em}
@@ -85,7 +85,7 @@ svg{width:100%;height:auto;display:block}
 .tg{stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.5}
 .ln{fill:none;stroke:var(--ink);stroke-width:2}
 .pt{fill:var(--blue)}.pt.ok{fill:var(--ok)}.pt.pc{fill:#fff;stroke:var(--blue);stroke-width:2.2}.pt.pc.ok{stroke:var(--ok)}.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin:2px 0 0}.lgd i{font-style:normal}
-.empty{color:var(--mute);padding:10px;text-align:center}
+.prt{display:none}.empty{color:var(--mute);padding:10px;text-align:center}
 .iss td{text-align:left;vertical-align:top}
 .iss td.d{width:34px;padding:0;text-align:center}
 .hint{font-size:13px;color:var(--mute)}
@@ -175,11 +175,13 @@ html.pm header.bar,html.pm .noprint,html.pm .entry,html.pm .banner{display:none!
 html.pm,html.pm body{background:#fff;overflow:hidden}
 html.pm main{padding:0;max-width:none;margin:0;width:1527px}
 html.pm .card{box-shadow:none;margin-bottom:8px;padding:10px;border-color:#bbb}
+html.pm .st,html.pm .prof{border-left-color:var(--yel)}
 html.pm .top{grid-template-columns:minmax(300px,420px) 1fr!important}
 html.pm .prof{padding:12px;gap:10px 14px}html.pm .photo,html.pm .photo img{width:104px}html.pm .photo img{height:130px}
 html.pm .fi.nm b{font-size:18px}html.pm .fl{gap:8px 14px;padding-top:10px}
 html.pm .sums{grid-template-columns:1fr 1fr!important}
 html.pm .chw svg{height:200px}html.pm .top svg{height:200px}
+html.pm .top .prt svg{width:100%;height:auto}html.pm .top .scr{display:none}html.pm .prt{display:block}
 html.pm .top .empty{text-align:left;padding:2px 0}
 html.pm .stb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:12px;align-items:start}
 html.pm .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:22px}
@@ -332,8 +334,8 @@ const simBy=flagBy('sim'),realBy=flagBy('real');
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 function latest(sc){const m={};[...sc].filter(x=>!x.sim&&!x.real).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(s=>{if(s.training||s.holiday)delete m[s.date];else m[s.date]=s.score});return m}
 
-function chart(pts,ds,min,max,target,tr,sim,real){
-  const W=720,H=236,L=34,R=8,T=24,B=34,gw=W-L-R,n=ds.length;
+function chart(pts,ds,min,max,target,tr,sim,real,W0){
+  const W=W0||720,H=236,L=34,R=8,T=24,B=34,gw=W-L-R,n=ds.length;
   const X=i=>L+(i+.5)*gw/n,Yv=v=>T+(1-(Math.min(max,Math.max(min,v))-min)/(max-min||1))*(H-T-B);
   const rg=max-min,step=rg>50?10:rg>20?5:rg>10?2:1;let g='';
   for(let v=Math.ceil(min/step)*step;v<=max;v+=step)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}"/><text class="ax" x="${L-4}" y="${Yv(v)+3}" text-anchor="end">${v}</text>`;
@@ -444,7 +446,7 @@ function render(){
   <div class="fl">${fc('Code','code',a.code)}${fc('Shop','shop',a.shop)}${fc('Section','section',a.section)}${fc('Depart.','depart',a.depart)}${fc('Age (ปี)','age',a.age)}${fc('Experience (ปี)','exp',a.exp)}</div></div>
   <div class="tr"><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
   <div class="ov"><h2>ประเมินผลรวม (รวม 3 สถานี) — เดือน${rname(ui.r)} ${ui.y}</h2>
-  ${tot.length||stot.length||rtot.length?chart(tot,ds,o.min,o.max,o.target,null,stot,rtot)+`<div class="lgd"><span><i style="color:var(--blue)">●</i> คะแนนรวมซ้อมปกติ</span><span><i style="color:#0f766e">◆</i> คะแนนรวม Simulation</span><span><i style="color:#7c3aed">■</i> คะแนนรวมวันแข่งขันจริง</span></div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีในวันเดียวกัน</div>'}
+  ${tot.length||stot.length||rtot.length?`<div class="scr">${chart(tot,ds,o.min,o.max,o.target,null,stot,rtot)}</div><div class="prt">${chart(tot,ds,o.min,o.max,o.target,null,stot,rtot,1250)}</div>`+`<div class="lgd"><span><i style="color:var(--blue)">●</i> คะแนนรวมซ้อมปกติ</span><span><i style="color:#0f766e">◆</i> คะแนนรวม Simulation</span><span><i style="color:#7c3aed">■</i> คะแนนรวมวันแข่งขันจริง</span></div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีในวันเดียวกัน</div>'}
   ${edit?`<p class="hint noprint">Target รวม <b>${oT}</b> (รวมอัตโนมัติจาก Target ของ 3 สถานี) &nbsp; ช่วงกราฟ <input type="number" data-cfg="o.min" data-r="1" value="${o.min}" style="width:70px"> ถึง <input type="number" data-cfg="o.max" data-r="1" value="${o.max}" style="width:70px"></p>`:''}</div></div></div>
   ${ST.map(k=>stCard(k,a,ds)).join('')}
   ${simTable(a)}
