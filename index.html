@@ -24,9 +24,10 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 .banner{background:#fdecee;color:#8a0010;border:1px solid #f3b4ba;padding:8px 12px;border-radius:8px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px var(--sh);padding:14px;margin-bottom:18px}
 .top{display:grid;grid-template-columns:minmax(360px,450px) 1fr;gap:16px}
-.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-content:space-between;align-items:start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:12px;padding:16px}
-.photo{width:182px}
-.photo img{width:182px;height:228px;object-fit:cover;border:0;border-radius:6px;display:block;background:#ccd}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;grid-template-rows:1fr auto;align-content:stretch;align-items:start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:12px;padding:16px}
+.photo{width:182px;display:flex;flex-direction:column;align-self:stretch}
+.pimg{position:relative;flex:1;min-height:228px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;border:0;border-radius:6px;display:block;background:#fff}
 .fh{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
 .fi{display:flex;flex-direction:column;gap:2px;min-width:0}
 .fi.nm b{font-size:20px;line-height:1.3;font-weight:700;color:var(--ink)}
@@ -112,7 +113,7 @@ td{overflow-wrap:anywhere}.iss{table-layout:fixed}.iss td{white-space:pre-wrap}.
   html:not(.pm) header button{order:6;max-width:none;min-height:38px;padding:6px 10px;font-size:14px;flex:1 1 auto}
   html:not(.pm) #lockbtn{order:5;flex:1 1 100%}
   html:not(.pm) .top,html:not(.pm) .sums{grid-template-columns:1fr}
-  html:not(.pm) .fl{gap:10px 12px}html:not(.pm) .prof{padding:12px;gap:12px}html:not(.pm) .photo,html:not(.pm) .photo img{width:100px}html:not(.pm) .photo img{height:125px}
+  html:not(.pm) .fl{gap:10px 12px}html:not(.pm) .prof{padding:12px;gap:12px}html:not(.pm) .photo{width:100px}html:not(.pm) .pimg{min-height:125px}
   html:not(.pm) .photo label{padding:6px 10px;font-size:14px}
   html:not(.pm) .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   html:not(.pm) .sums td.l{white-space:normal;line-height:1.25;font-size:13px}
@@ -413,6 +414,17 @@ function stCard(k,a,ds){
   ${edit?`<p class="noprint"><button class="btn ghost" data-a="addiss" data-k="${k}">+ เพิ่มจุดที่ถูกตัดคะแนน</button></p>`:''}</div></div></section>`}
 
 function totSeries(maps,ds){const out=[];ds.forEach((d,i)=>{if(maps.every(m=>m[d.date]!=null))out.push({i,date:d.date,y:maps.reduce((x,m)=>x+m[d.date],0)})});return out}
+const TRIM={};
+function trimPhotos(){document.querySelectorAll('.photo img').forEach(im=>{const k=im.dataset.o||(im.dataset.o=im.getAttribute('src'));if(!k||k.startsWith('data:image/svg'))return;
+  if(k in TRIM){if(TRIM[k])im.src=TRIM[k];return}
+  TRIM[k]=null;const i=new Image();i.onload=()=>{try{const sc=Math.min(1,420/Math.max(i.naturalWidth,i.naturalHeight)),w=Math.round(i.naturalWidth*sc),h=Math.round(i.naturalHeight*sc),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);const d=x.getImageData(0,0,w,h).data,rc=new Array(h).fill(0),cc=new Array(w).fill(0);
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const o=(y*w+xx)*4;if(d[o]<236||d[o+1]<236||d[o+2]<236){rc[y]++;cc[xx]++}}
+    const f=(a,m)=>{let s0=0,e0=a.length-1;while(s0<a.length&&a[s0]<m)s0++;while(e0>s0&&a[e0]<m)e0--;return[s0,e0]};
+    let[x0,x1]=f(cc,2),[y0,y1]=f(rc,2);if(x1<=x0||y1<=y0)return;const px=Math.round(w*.02),py=Math.round(h*.02);x0=Math.max(0,x0-px);x1=Math.min(w-1,x1+px);y0=Math.max(0,y0-py);y1=Math.min(h-1,y1+py);
+    const cw=x1-x0+1,ch=y1-y0+1;if(cw*ch>.9*w*h)return;
+    const o2=document.createElement('canvas');o2.width=cw;o2.height=ch;const g=o2.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(c,x0,y0,cw,ch,0,0,cw,ch);TRIM[k]=o2.toDataURL('image/jpeg',.9);
+    document.querySelectorAll('.photo img').forEach(m=>{if(m.dataset.o===k)m.src=TRIM[k]})}catch(e){}};i.src=k})}
+{const _r=render;render=function(){_r();trimPhotos()}}
 function simTable(a){const y=ui.y,rows=[];
   for(let m=0;m<12;m++){const pre=y+'-'+pad2(m+1);let any=false;
     const cells=ST.map(k=>{const sc=a.st[k].scores,mm=f=>{const o=f(sc);return Object.keys(o).filter(d=>d.startsWith(pre)).map(d=>o[d])},nv=mm(latest),sv=mm(simBy),rv=mm(realBy);
@@ -438,7 +450,7 @@ function render(){
   const sbs=ST.map(k=>simBy(a.st[k].scores)),rbs=ST.map(k=>realBy(a.st[k].scores)),tot=totSeries(by,ds),stot=totSeries(sbs,ds),rtot=totSeries(rbs,ds);
   const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
   app.innerHTML=ban+`
-  <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof"><div class="photo"><img src="${ph}" alt="รูปนักกีฬา">${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
+  <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof"><div class="photo"><div class="pimg"><img src="${ph}" alt="รูปนักกีฬา"></div>${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
   <div class="fh">${fc('ชื่อ-สกุล','name',a.name,'','nm')}${fc('Position','position',a.position)}</div>
   <div class="fl">${fc('Code','code',a.code)}${fc('Shop','shop',a.shop)}${fc('Section','section',a.section)}${fc('Depart.','depart',a.depart)}${fc('Age (ปี)','age',a.age)}${fc('Experience (ปี)','exp',a.exp)}</div></div>
   <div class="tr"><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
