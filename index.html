@@ -188,6 +188,28 @@ html.pm .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-
 html.pm .ptitle img{width:40px;height:40px;border-radius:8px}
 html.pm .ptitle b{color:var(--blue)}html.pm .ptitle span{color:var(--mute);font-size:16px}
 .sync.ok{color:var(--ok)!important}.sync.bad{color:var(--bad)!important}dialog label{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+
+.rfttl h2{margin:0 0 8px}.rfttl .stats{margin:0 0 10px}.top.rfprof{align-items:start}.rfside{position:sticky;top:76px;align-self:start;min-width:0}.rfmain{min-width:0}.rftabs{display:flex;flex-wrap:wrap;gap:6px}.rftabs button{font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700}
+.rftabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rfd{border-left:6px solid #0f766e}.rfd.real{border-left-color:#7c3aed}
+.rfh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}.rfh .rfdate{font-size:18px}
+.rfb{padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;background:#0f766e}.rfb.real{background:#7c3aed}
+.rfsum{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.rfsum .chip{white-space:nowrap}
+.rfg{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}@media(min-width:1250px){.rfg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rfs{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.rfsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin-bottom:6px}.rfsh h4{margin:0;font-size:15px;color:var(--blue)}
+.rfsc{font-size:13px;color:var(--mute)}.rfsc b{font-size:18px;color:var(--ink,#222)}.rfsc.ok b{color:var(--ok)}.rfsc.bad b{color:var(--bad)}
+.rfk{margin:8px 0 0;padding:6px 8px;border-radius:8px;border-left:4px solid}.rfk h5{margin:0 0 3px;font-size:13px}
+.rfk.cut{background:#fdecee;border-color:#d7263d}.rfk.cut h5{color:#b0152b}
+.rfk.err{background:#fff2e5;border-color:#e07a1f}.rfk.err h5{color:#b45309}
+.rfk.step{background:#fff8db;border-color:#d4a800}.rfk.step h5{color:#8a6d00}
+.rfk ul{margin:0;padding-left:18px}.rfk li{overflow-wrap:anywhere;white-space:pre-wrap;margin:2px 0}.rfk li .pt{font-weight:700;color:#b0152b;white-space:nowrap}
+.rfk .rfi{display:flex;gap:6px;align-items:flex-start;margin:4px 0}.rfk .rfi textarea{flex:1;min-width:0;min-height:34px;resize:none;font:inherit;font-size:14px}
+.rfk .rfi input[type=number]{width:84px;flex:none}
+.rfadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rfadd button{font:inherit;font-size:13px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.rfn{margin:6px 0 0;color:var(--mute);font-size:13px}
+@media(max-width:900px){.rfside{position:static}}
+@media print{.noprint{display:none!important}.rfttl .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:20px}.rfttl .ptitle img{width:34px;height:34px;border-radius:8px}.rfttl .ptitle b{color:var(--blue)}.rfttl .ptitle span{color:var(--mute);font-size:15px}.rfd{break-inside:avoid}.rfside{position:static}.rfg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -197,6 +219,7 @@ html.pm .ptitle b{color:var(--blue)}html.pm .ptitle span{color:var(--mute);font-
   <select id="ysel" title="ปี"></select>
   <select id="asel" title="นักกีฬา"></select>
   <select id="rsel" title="รอบ"></select>
+  <button data-a="view" id="viewbtn" title="หน้า Reflection วันจำลองแข่งขัน / แข่งขันจริง">📝 Reflection</button>
   <button data-a="lock" id="lockbtn">🔒 ใส่รหัสเพื่อแก้ไข</button>
   <button data-a="export">Export</button>
   <button data-a="import">Import</button>
@@ -214,7 +237,7 @@ html.pm .ptitle b{color:var(--blue)}html.pm .ptitle span{color:var(--mute);font-
 <script>
 const ST=['ts','aw','pm'];
 const MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-let D,ui={y:null,a:null,r:0,dt:'',dts:{},io:{},ro:{}},edit=false,dirty=false;
+let D,ui={v:'',rf:'all',y:null,a:null,r:0,dt:'',dts:{},io:{},ro:{}},edit=false,dirty=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -227,7 +250,7 @@ const num=v=>v===''||v==null||isNaN(+v)?0:+v;
 const rname=r=>MN[r];
 
 function cfgDef(){return{st:{ts:{name:'Trouble Shooting',target:45,max:50,min:0},aw:{name:'Arc Welding',target:20,max:25,min:15},pm:{name:'Plate Making',target:20,max:25,min:0}},overall:{target:85,min:50,max:100}}}
-function newSt(){return{mus:'',winner:'',scores:[],issues:[]}}
+function newSt(){return{mus:'',winner:'',scores:[],issues:[],refl:[]}}
 function sumRows(){return[{l:'AP’25',plc:0,plate:0,weld:0},{l:'Cross’25',plc:0,plate:0,weld:0}]}
 function newAth(){return{id:uid(),code:'',name:'',position:'',section:'',depart:'',age:'',exp:'',shop:'',photo:'',sum:{tm:sumRows(),tl:sumRows()},st:{ts:newSt(),aw:newSt(),pm:newSt()}}}
 function newYear(){return{cfg:cfgDef(),athletes:[]}}
@@ -269,7 +292,7 @@ function b64(str){const u=new TextEncoder().encode(str);let s='';for(let i=0;i<u
 function mergeData(B,im){let ch=false;
   for(const y in im.years){const A=im.years[y];if(!B.years[y]){B.years[y]=A;ch=true;continue}
     A.athletes.forEach(x=>{const m=B.years[y].athletes.find(z=>z.id===x.id);if(!m){B.years[y].athletes.push(x);ch=true;return}
-      ST.forEach(k=>['scores','issues'].forEach(f=>{const ids=new Set(m.st[k][f].map(z=>z.id));x.st[k][f].forEach(z=>{if(!ids.has(z.id)){m.st[k][f].push(z);ch=true}})}))})}
+      ST.forEach(k=>['scores','issues','refl'].forEach(f=>{m.st[k][f]=m.st[k][f]||[];const ids=new Set(m.st[k][f].map(z=>z.id));(x.st[k][f]||[]).forEach(z=>{if(!ids.has(z.id)){m.st[k][f].push(z);ch=true}})}))})}
   return ch}
 async function push(){if(!synced())return;if(pushing){again=true;return}pushing=true;rt=false;setSt('☁ กำลังบันทึก…','');
   try{const c=cfg(),rem=await remoteGet();let ch=false;
@@ -428,6 +451,31 @@ function trimPhotos(){document.querySelectorAll('.photo img').forEach(im=>{const
     const o2=document.createElement('canvas');o2.width=cw;o2.height=ch;const g=o2.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(c,x0,y0,cw,ch,0,0,cw,ch);TRIM[k]=o2.toDataURL('image/jpeg',.9);
     document.querySelectorAll('.photo img').forEach(m=>{if(m.dataset.o===k){m.src=TRIM[k];m.classList.add('tm')}})}catch(e){}};i.src=k})}
 {const _r=render;render=function(){_r();trimPhotos()}}
+function profCard(a){
+  const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
+  return`<div class="prof ${edit?'pe':''}"><div class="photo"><div class="pimg"><img src="${ph}" alt="รูปนักกีฬา"></div>${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
+  <div class="fh">${fc('ชื่อ-สกุล','name',a.name,'','nm')}${fc('Position','position',a.position)}</div>
+  <div class="fl">${fc('Code','code',a.code)}${fc('Shop','shop',a.shop)}${fc('Section','section',a.section)}${fc('Depart.','depart',a.depart)}${fc('Age (ปี)','age',a.age)}${fc('Experience (ปี)','exp',a.exp)}</div></div>`}
+const RK=[['cut','โดนตัดคะแนน'],['err','ทำพลาด'],['step','ผิด Step ซ้อม (อาจไม่โดนตัดคะแนน)']];
+function rfPage(a){
+  const y=ui.y,keys={};
+  ST.forEach(k=>{a.st[k].scores.forEach(x=>{if(x.date.startsWith(y)&&(x.sim||x.real))keys[x.date+'|'+(x.real?'real':'sim')]=1});(a.st[k].refl||[]).forEach(x=>{if(x.date.startsWith(y))keys[x.date+'|'+(x.ty==='real'?'real':'sim')]=1})});
+  const tab=ui.rf||'all',list=Object.keys(keys).map(q=>q.split('|')).filter(q=>tab==='all'||q[1]===tab).sort((p,q)=>p[0]<q[0]?1:p[0]>q[0]?-1:p[1]<q[1]?1:-1);
+  const tabs=[['all','ทั้งหมด'],['sim','◆ จำลองแข่งขัน'],['real','■ แข่งขันจริง']].map(t=>`<button type="button" data-a="rftab" data-id="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');
+  const cards=list.map(([date,ty])=>{
+    const sc=ST.map(k=>(ty==='real'?realBy:simBy)(a.st[k].scores)[date]);
+    const all3=sc.every(v=>v!=null),tot=all3?sc.reduce((p,q)=>p+q,0):null,oT=ST.reduce((t,k)=>t+num(Y().cfg.st[k].target),0);
+    const its=ST.map(k=>(a.st[k].refl||[]).filter(x=>x.date===date&&(x.ty==='real'?'real':'sim')===ty));
+    const cutSum=its.flat().filter(x=>x.kind==='cut'&&x.pts!=null&&x.pts!=='').reduce((t,x)=>t+Math.abs(num(x.pts)),0);
+    const sum=(tot!=null?`<span class="chip ${tot>=oT?'ok':'bad'}">คะแนนรวม <b>${tot}</b> / Target ${oT}</span>`:'')+(cutSum?`<span class="chip bad">ตัดคะแนนรวม <b>${cutSum}</b></span>`:'');
+    const blocks=ST.map((k,i)=>{const c=Y().cfg.st[k],v=sc[i],mine=its[i];
+      const lists=RK.map(([kd,lb])=>{const xs=mine.filter(x=>x.kind===kd&&(edit||(x.text||'').trim()||(x.pts!=null&&x.pts!=='')));if(!xs.length)return'';
+        return`<div class="rfk ${kd}"><h5>${kd==='cut'?'✂ ':kd==='err'?'⚠ ':'↯ '}${lb}</h5>${edit?xs.map(x=>`<div class="rfi"><textarea data-rf="${k}.${x.id}.text" rows="1" placeholder="รายละเอียด" aria-label="${lb}">${esc(x.text)}</textarea>${kd==='cut'?`<input type="number" step="any" inputmode="decimal" data-rf="${k}.${x.id}.pts" value="${x.pts==null?'':esc(x.pts)}" placeholder="ตัด (คะแนน)" title="คะแนนที่ถูกตัด เช่น 2" aria-label="คะแนนที่ถูกตัด">`:''}<button class="x" data-a="delrf" data-k="${k}" data-id="${x.id}" aria-label="ลบรายการ">✕</button></div>`).join(''):`<ul>${xs.map(x=>`<li>${esc(x.text)}${x.pts!=null&&x.pts!==''?` <span class="pt">(-${Math.abs(num(x.pts))} คะแนน)</span>`:''}</li>`).join('')}</ul>`}</div>`}).join('');
+      const has=mine.some(x=>(x.text||'').trim()||(x.pts!=null&&x.pts!==''));
+      return`<div class="rfs"><div class="rfsh"><h4>${esc(c.name)}</h4><span class="rfsc ${v==null?'':v>=c.target?'ok':'bad'}">${v!=null?`<b>${v}</b> / Target ${c.target}`:'ไม่มีคะแนนวันนี้'}</span></div>${lists}${!has&&!edit?'<p class="rfn">ยังไม่ได้บันทึก</p>':''}${edit?`<div class="rfadd noprint">${RK.map(([kd,lb])=>`<button type="button" data-a="addrf" data-k="${k}" data-d="${date}" data-ty="${ty}" data-kd="${kd}">+ ${lb.replace(/ \(.*\)/,'')}</button>`).join('')}</div>`:''}</div>`}).join('');
+    return`<section class="card rfd ${ty}"><div class="rfh"><b class="rfdate">${fmt(date)}</b><span class="rfb ${ty}">${ty==='real'?'■ แข่งขันจริง':'◆ จำลองแข่งขัน'}</span><span class="rfsum">${sum}</span></div><div class="rfg">${blocks}</div></section>`}).join('');
+  const nd=t=>Object.keys(keys).filter(q=>q.endsWith('|'+t)).length,ctot=ST.reduce((t,k)=>t+(a.st[k].refl||[]).filter(x=>x.date.startsWith(y)&&x.kind==='cut').reduce((u,x)=>u+Math.abs(num(x.pts)),0),0),ni=ST.reduce((t,k)=>t+(a.st[k].refl||[]).filter(x=>x.date.startsWith(y)&&((x.text||'').trim())).length,0);
+  return`<div class="top rfprof"><div class="rfside">${profCard(a)}</div><div class="rfmain"><div class="card rfttl"><div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>Reflection ปี ${y}</span></div><h2>Reflection วันจำลองแข่งขัน / แข่งขันจริง — ปี ${y}</h2><div class="stats"><span class="chip sim">◆ จำลองแข่งขัน <b>${nd('sim')}</b> วัน</span><span class="chip real">■ แข่งขันจริง <b>${nd('real')}</b> วัน</span><span class="chip">รายการที่บันทึก <b>${ni}</b></span>${ctot?`<span class="chip bad">ตัดคะแนนรวมที่บันทึก <b>${ctot}</b></span>`:''}</div><div class="rftabs noprint">${tabs}</div></div>`+(cards||`<div class="card empty">ยังไม่มีวันจำลองแข่งขันหรือแข่งขันจริงในปี ${y}${edit?'<br><span class="hint">ลงคะแนนแบบ ◆ จำลองแข่งขัน หรือ ■ แข่งขันจริง ที่หน้าคะแนนก่อน แล้ววันนั้นจะขึ้นที่หน้านี้ให้บันทึก Reflection</span>':''}</div>`)+'</div></div>'}
 function simTable(a){const y=ui.y,rows=[];
   for(let m=0;m<12;m++){const pre=y+'-'+pad2(m+1);let any=false;
     const cells=ST.map(k=>{const sc=a.st[k].scores,mm=f=>{const o=f(sc);return Object.keys(o).filter(d=>d.startsWith(pre)).map(d=>o[d])},nv=mm(latest),sv=mm(simBy),rv=mm(realBy);
@@ -442,20 +490,19 @@ function render(){
   const as=Y().athletes;if(!as.find(a=>a.id===ui.a))ui.a=(as[0]||{}).id;
   $('#asel').innerHTML=(as.length?as.map(a=>`<option value="${a.id}" ${a.id===ui.a?'selected':''}>${esc(a.name||'(ไม่มีชื่อ)')}</option>`).join(''):'<option value="" selected>— ยังไม่มีนักกีฬา —</option>')+(edit?'<option value="__new">+ เพิ่มนักกีฬา</option>':'');
   $('#rsel').innerHTML=MN.map((m,r)=>`<option value="${r}" ${r===ui.r?'selected':''}>เดือน ${m}</option>`).join('');
+  $('#rsel').style.display=ui.v==='rf'?'none':'';const vb=$('#viewbtn');vb.textContent=ui.v==='rf'?'← กลับหน้าคะแนน':'📝 Reflection';vb.className=ui.v==='rf'?'on':'';
   const lb=$('#lockbtn');lb.textContent=edit?'🔓 โหมดแก้ไข (กดเพื่อล็อก)':'🔒 ใส่รหัสเพื่อแก้ไข';lb.className=edit?'on':'';
   $('#ttl').innerHTML=edit?`<input id="ttlin" value="${esc(D.title)}" title="แก้ไขชื่อหัวเว็บ">`:esc(D.title);document.title=D.title;
   let fv=document.querySelector('link[rel=icon]');if(!fv){fv=document.createElement('link');fv.rel='icon';document.head.appendChild(fv)}fv.href=$('#logo').src;
   const a=ath(),app=$('#app');
   const ban=dirty&&!synced()?'<div class="banner noprint">มีข้อมูลที่แก้ไขในเครื่องนี้ แต่ยังไม่ได้อัปโหลดขึ้น GitHub — กด <b>Export</b> แล้วนำไฟล์ data.json ไปอัปโหลดทับใน repo</div>':'';
   if(!a){app.innerHTML=ban+`<div class="card empty">ปีนี้ยังไม่มีนักกีฬา ${edit?'<p style="margin:10px 0 0"><button type="button" class="btn" data-a="opennew">+ เพิ่มนักกีฬา</button></p>':'ใส่รหัสผ่านเพื่อเพิ่มข้อมูล'}</div>`;return}
+  if(ui.v==='rf'){app.innerHTML=ban+rfPage(a);return}
   const ds=days(),oT=ST.reduce((t,k)=>t+num(Y().cfg.st[k].target),0),o={...Y().cfg.overall,target:oT};o.max=Math.max(o.max,oT);
   const by=ST.map(k=>latest(a.st[k].scores));
   const sbs=ST.map(k=>simBy(a.st[k].scores)),rbs=ST.map(k=>realBy(a.st[k].scores)),tot=totSeries(by,ds),stot=totSeries(sbs,ds),rtot=totSeries(rbs,ds);
-  const ph=a.photo||'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd6e4"/><circle cx="60" cy="55" r="24" fill="#9aa6bf"/><path d="M14 150c4-42 28-52 46-52s42 10 46 52z" fill="#9aa6bf"/></svg>');
   app.innerHTML=ban+`
-  <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top"><div class="prof ${edit?'pe':''}"><div class="photo"><div class="pimg"><img src="${ph}" alt="รูปนักกีฬา"></div>${edit?'<label data-a="photo" class="noprint">เปลี่ยนรูป</label>':''}</div>
-  <div class="fh">${fc('ชื่อ-สกุล','name',a.name,'','nm')}${fc('Position','position',a.position)}</div>
-  <div class="fl">${fc('Code','code',a.code)}${fc('Shop','shop',a.shop)}${fc('Section','section',a.section)}${fc('Depart.','depart',a.depart)}${fc('Age (ปี)','age',a.age)}${fc('Experience (ปี)','exp',a.exp)}</div></div>
+  <div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>เดือน ${rname(ui.r)} ${ui.y}</span></div><div class="card top">${profCard(a)}
   <div class="tr"><div class="sums">${sumTbl('TM Level','tm',a)}${sumTbl('TL Level','tl',a)}</div>
   <div class="ov"><h2>ประเมินผลรวม (รวม 3 สถานี) — เดือน${rname(ui.r)} ${ui.y}</h2>
   ${tot.length||stot.length||rtot.length?chart(tot,ds,o.min,o.max,o.target,null,stot,rtot,PRT?1450:0)+`<div class="lgd"><span><i style="color:var(--blue)">●</i> คะแนนรวมซ้อมปกติ</span><span><i style="color:#0f766e">◆</i> คะแนนรวม จำลองแข่งขัน</span><span><i style="color:#7c3aed">■</i> คะแนนรวมวันแข่งขันจริง</span></div>`:'<div class="empty">กราฟจะแสดงเมื่อมีคะแนนครบทั้ง 3 สถานีในวันเดียวกัน</div>'}
@@ -489,6 +536,7 @@ document.addEventListener('change',e=>{
   else if(d.sum){const[k,i,f]=d.sum.split('.');a.sum[k][i][f]=f==='l'?t.value:num(t.value)}
   else if(d.s){const[k,f]=d.s.split('.');a.st[k][f]=t.value}
   else if(d.cfg){const[k,f]=d.cfg.split('.');const c=k==='o'?Y().cfg.overall:Y().cfg.st[k];c[f]=f==='name'?t.value:num(t.value)}
+  else if(d.rf){const[k,id,f]=d.rf.split('.'),x=(a.st[k].refl||[]).find(z=>z.id===id);if(x){if(f==='pts')x.pts=t.value===''?'':num(t.value);else x.text=t.value.slice(0,500)}}
   else if(d.i){const[k,id,f]=d.i.split('.');const x=a.st[k].issues.find(z=>z.id===id);let val=t.value;
     if(f==='date'){val=parseD(val);if(!val||val.slice(0,4)!==ui.y){alert('วันที่ไม่ถูกต้อง ใช้ วว/ดด/ปปปป และต้องอยู่ในปี '+ui.y);return render()}}
     if(x)x[f]=val;if(f==='date'){save();return render()}}
@@ -541,6 +589,10 @@ document.addEventListener('click',e=>{
     case'photo':$('#photoin').value='';$('#photoin').click();break;
     case'addsc':addScore(k);break;
     case'trtoggle':{const on=!b.classList.contains('on'),sm=b.id.startsWith('sm-')||b.id.startsWith('rl-');b.parentNode.querySelectorAll('.tgl').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true')}const inp=$('#sc-'+k),md=on&&!sm;inp.disabled=md;if(md)inp.value='';inp.placeholder=md?'ไม่มีคะแนน':on?(b.id.startsWith('rl-')?'คะแนนแข่งจริง':'คะแนน จำลองแข่งขัน'):'คะแนน';$('#al-'+k).hidden=!md;const nt=$('#nt-'+k);nt.hidden=!md;if(!md)nt.value='';else nt.focus();if(sm&&on)inp.focus()}break;
+    case'view':ui.v=ui.v==='rf'?'':'rf';render();window.scrollTo(0,0);break;
+    case'rftab':ui.rf=id;render();break;
+    case'addrf':{const n={id:uid(),date:b.dataset.d,ty:b.dataset.ty,kind:b.dataset.kd,text:'',t:Date.now()};if(n.kind==='cut')n.pts='';(a.st[k].refl=a.st[k].refl||[]).push(n);save();render();const f=document.querySelector('[data-rf="'+k+'.'+n.id+'.text"]');if(f)f.focus()}break;
+    case'delrf':a.st[k].refl=(a.st[k].refl||[]).filter(x=>x.id!==id);save();render();break;
     case'delsc':a.st[k].scores=a.st[k].scores.filter(x=>x.id!==id);save();render();break;
     case'addiss':a.st[k].issues.push({id:uid(),date:defDate(),problem:'',counter:'',pic:''});save();render();break;
     case'deliss':a.st[k].issues=a.st[k].issues.filter(x=>x.id!==id);save();render();break;
@@ -602,7 +654,7 @@ function doPhoto(f){
 }
 const PW=1527,PH=1062;let _pe=false;
 window.addEventListener('beforeprint',()=>{
-  _pe=_pe||edit;edit=false;PRT=true;render();
+  _pe=_pe||edit;edit=false;if(ui.v==='rf'){render();return}PRT=true;render();
   document.documentElement.classList.add('pm');
   const m=$('main');m.style.transformOrigin='0 0';
   const f=z=>{m.style.width=(PW/z)+'px';m.style.transform='scale('+z+')';return m.offsetHeight*z};
