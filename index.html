@@ -220,7 +220,7 @@ html.pm .ptitle b{color:var(--blue)}html.pm .ptitle span{color:var(--mute);font-
 .rfadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rfadd button{font:inherit;font-size:13px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .rfn{margin:6px 0 0;color:var(--mute);font-size:13px}
 @media(max-width:900px){.rfside{position:static}.top.rfprof{grid-template-columns:minmax(0,1fr)!important}}
-@media print{.noprint{display:none!important}.rfttl h2{display:none}.rfttl .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:17px;flex-wrap:wrap}.rfttl .ptitle img{width:34px;height:34px;border-radius:8px}.rfttl .ptitle b{color:var(--blue)}.rfttl .ptitle span{color:var(--mute);font-size:15px}.rfd{break-inside:avoid}.rfside{position:static}}
+@media print{.noprint{display:none!important}.rfd{break-inside:avoid}.rfside{position:static}}
 </style>
 </head>
 <body>
@@ -489,7 +489,7 @@ function rfPage(a){
       return`<div class="rfr"><div class="rfl"><h4>${esc(c.name)}</h4>${v!=null?`<div class="big ${v>=c.target?'ok':'bad'}">${v}</div><div class="tg">เป้า ${c.target}</div>`:'<div class="tg">ไม่มีคะแนนวันนี้</div>'}${cs?`<span class="ct">ตัด -${cs}</span>`:''}</div><div class="rfi2">${rows||(edit?'':'<div class="rfnone">ไม่มีบันทึก</div>')}${add}</div></div>`}).join('');
     return`<section class="card rfd ${ty}"><div class="rfh"><b class="rfdate">${fmt(date)}</b><span class="rfb ${ty}">${ty==='real'?'■ แข่งขันจริง':'◆ จำลองแข่งขัน'}</span><span class="rfsum">${sum}</span></div><div class="rfgrp">${blocks}</div></section>`}).join('');
   const nd=t=>Object.keys(keys).filter(q=>q.endsWith('|'+t)).length,ctot=ST.reduce((t,k)=>t+(a.st[k].refl||[]).filter(x=>x.date.startsWith(y)&&x.kind==='cut').reduce((u,x)=>u+Math.abs(num(x.pts)),0),0),ni=ST.reduce((t,k)=>t+(a.st[k].refl||[]).filter(x=>x.date.startsWith(y)&&((x.text||'').trim())).length,0);
-  return`<div class="top rfprof"><div class="rfside">${profCard(a)}<div class="card rfttl"><div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>Reflection ปี ${y}</span></div><h2>Reflection วันจำลองแข่งขัน / แข่งขันจริง — ปี ${y}</h2><div class="stats"><span class="chip sim">◆ จำลองแข่งขัน <b>${nd('sim')}</b> วัน</span><span class="chip real">■ แข่งขันจริง <b>${nd('real')}</b> วัน</span><span class="chip">รายการที่บันทึก <b>${ni}</b></span>${ctot?`<span class="chip bad">ตัดคะแนนรวมที่บันทึก <b>${ctot}</b></span>`:''}</div><div class="rftabs noprint">${tabs}</div><div class="rfleg"><span><b style="background:#d7263d">-N</b>โดนตัดคะแนน</span><span><b style="background:#e07a1f">⚠ ทำพลาด</b>พลาดเรื่องอะไร + ส่งผลอย่างไร</span><span><b style="background:#b08900">↯ ผิด Step</b>ผิดขั้นตอนซ้อม (อาจไม่โดนตัด)</span></div></div></div><div class="rfmain">`+(cards||`<div class="card empty">ยังไม่มีวันจำลองแข่งขันหรือแข่งขันจริงในปี ${y}${edit?'<br><span class="hint">ลงคะแนนแบบ ◆ จำลองแข่งขัน หรือ ■ แข่งขันจริง ที่หน้าคะแนนก่อน แล้ววันนั้นจะขึ้นที่หน้านี้ให้บันทึก Reflection</span>':''}</div>`)+'</div></div>'}
+  return`<div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>Reflection วันจำลองแข่งขัน / แข่งขันจริง ปี ${y}</span></div><div class="top rfprof"><div class="rfside">${profCard(a)}<div class="card rfttl"><h2>Reflection วันจำลองแข่งขัน / แข่งขันจริง — ปี ${y}</h2><div class="stats"><span class="chip sim">◆ จำลองแข่งขัน <b>${nd('sim')}</b> วัน</span><span class="chip real">■ แข่งขันจริง <b>${nd('real')}</b> วัน</span><span class="chip">รายการที่บันทึก <b>${ni}</b></span>${ctot?`<span class="chip bad">ตัดคะแนนรวมที่บันทึก <b>${ctot}</b></span>`:''}</div><div class="rftabs noprint">${tabs}</div><div class="rfleg"><span><b style="background:#d7263d">-N</b>โดนตัดคะแนน</span><span><b style="background:#e07a1f">⚠ ทำพลาด</b>พลาดเรื่องอะไร + ส่งผลอย่างไร</span><span><b style="background:#b08900">↯ ผิด Step</b>ผิดขั้นตอนซ้อม (อาจไม่โดนตัด)</span></div></div></div><div class="rfmain">`+(cards||`<div class="card empty">ยังไม่มีวันจำลองแข่งขันหรือแข่งขันจริงในปี ${y}${edit?'<br><span class="hint">ลงคะแนนแบบ ◆ จำลองแข่งขัน หรือ ■ แข่งขันจริง ที่หน้าคะแนนก่อน แล้ววันนั้นจะขึ้นที่หน้านี้ให้บันทึก Reflection</span>':''}</div>`)+'</div></div>'}
 function simTable(a){const y=ui.y,rows=[];
   for(let m=0;m<12;m++){const pre=y+'-'+pad2(m+1);let any=false;
     const cells=ST.map(k=>{const sc=a.st[k].scores,mm=f=>{const o=f(sc);return Object.keys(o).filter(d=>d.startsWith(pre)).map(d=>o[d])},nv=mm(latest),sv=mm(simBy),rv=mm(realBy);
@@ -673,12 +673,15 @@ window.addEventListener('beforeprint',()=>{
   const m=$('main');m.style.transformOrigin='0 0';
   const f=z=>{m.style.width=(PW/z)+'px';m.style.transform='scale('+z+')';return m.offsetHeight*z};
   let z=1,h=f(1);
-  if(ui.v==='rf'){let lo=.35,hi=1.6;for(let i=0;i<14;i++){z=(lo+hi)/2;if(f(z)<=PH)lo=z;else hi=z}z=lo;h=f(z)}
+  if(ui.v==='rf'){
+    const g=q=>{m.style.transform='none';m.style.zoom=q;m.style.width=(PW/q)+'px';return m.getBoundingClientRect().height};
+    let lo=.8,hi=1.6;if(g(.8)<=PH){for(let i=0;i<14;i++){z=(lo+hi)/2;if(g(z)<=PH)lo=z;else hi=z}z=lo}else z=.8;
+    g(z);document.documentElement.classList.add('rfm');return}
   else if(h>PH){let lo=.15,hi=1;for(let i=0;i<14;i++){z=(lo+hi)/2;if(f(z)<=PH)lo=z;else hi=z}z=lo;h=f(z)}
   document.body.style.height=Math.min(Math.ceil(h),PH)+'px';
 });
 window.addEventListener('afterprint',()=>{
-  document.documentElement.classList.remove('pm');
+  document.documentElement.classList.remove('pm','rfm');
   $('main').style.cssText='';document.body.style.height='';
   PRT=false;if(_pe){edit=true;_pe=false}render();
 });
