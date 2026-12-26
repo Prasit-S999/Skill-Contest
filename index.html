@@ -220,7 +220,7 @@ html.pm .ptitle b{color:var(--blue)}html.pm .ptitle span{color:var(--mute);font-
 .rfadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rfadd button{font:inherit;font-size:13px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .rfn{margin:6px 0 0;color:var(--mute);font-size:13px}
 @media(max-width:900px){.rfside{position:static}.top.rfprof{grid-template-columns:minmax(0,1fr)!important}}
-@media print{.noprint{display:none!important}.rfd{break-inside:avoid}.rfside{position:static}}
+@media print{.noprint{display:none!important}.rfr,.rit{break-inside:avoid}.rfside{position:static}}
 </style>
 </head>
 <body>
@@ -675,8 +675,8 @@ window.addEventListener('beforeprint',()=>{
   let z=1,h=f(1);
   if(ui.v==='rf'){
     const g=q=>{m.style.transform='none';m.style.zoom=q;m.style.width=(PW/q)+'px';return m.getBoundingClientRect().height};
-    let lo=.8,hi=1.6;if(g(.8)<=PH){for(let i=0;i<14;i++){z=(lo+hi)/2;if(g(z)<=PH)lo=z;else hi=z}z=lo}else z=.8;
-    g(z);document.documentElement.classList.add('rfm');return}
+    const FIT=PH-10;let lo=.6,hi=1.6,one=g(.6)<=FIT;if(one){for(let i=0;i<14;i++){z=(lo+hi)/2;if(g(z)<=FIT)lo=z;else hi=z}z=lo}else z=.6;
+    h=g(z);document.documentElement.classList.add('rfm');document.body.style.height=one?Math.min(Math.ceil(h),PH-4)+'px':'';return}
   else if(h>PH){let lo=.15,hi=1;for(let i=0;i<14;i++){z=(lo+hi)/2;if(f(z)<=PH)lo=z;else hi=z}z=lo;h=f(z)}
   document.body.style.height=Math.min(Math.ceil(h),PH)+'px';
 });
