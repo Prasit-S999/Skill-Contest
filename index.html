@@ -189,27 +189,38 @@ html.pm .ptitle img{width:40px;height:40px;border-radius:8px}
 html.pm .ptitle b{color:var(--blue)}html.pm .ptitle span{color:var(--mute);font-size:16px}
 .sync.ok{color:var(--ok)!important}.sync.bad{color:var(--bad)!important}dialog label{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
 
-.rfttl h2{margin:0 0 8px}.rfttl .stats{margin:0 0 10px}.top.rfprof{align-items:start}.rfside{position:sticky;top:76px;align-self:start;min-width:0}.rfmain{min-width:0}.rftabs{display:flex;flex-wrap:wrap;gap:6px}.rftabs button{font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700}
+.rfttl h2{margin:0 0 8px}.rfttl .stats{margin:0 0 10px}.top.rfprof{align-items:start}.rfside{align-self:start;min-width:0}.rfside .rfttl{margin-top:14px;margin-bottom:0}@media(min-height:820px) and (min-width:901px){.rfside{position:sticky;top:76px}}.rfmain{min-width:0}.rftabs{display:flex;flex-wrap:wrap;gap:6px}.rftabs button{font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700}
 .rftabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .rfd{border-left:6px solid #0f766e}.rfd.real{border-left-color:#7c3aed}
 .rfh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}.rfh .rfdate{font-size:18px}
 .rfb{padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;background:#0f766e}.rfb.real{background:#7c3aed}
 .rfsum{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.rfsum .chip{white-space:nowrap}
-.rfg{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}@media(min-width:1250px){.rfg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.rfs{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.rfsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin-bottom:6px}.rfsh h4{margin:0;font-size:15px;color:var(--blue)}
-.rfsc{font-size:13px;color:var(--mute)}.rfsc b{font-size:18px;color:var(--ink,#222)}.rfsc.ok b{color:var(--ok)}.rfsc.bad b{color:var(--bad)}
-.rfk{margin:8px 0 0;padding:6px 8px;border-radius:8px;border-left:4px solid}.rfk h5{margin:0 0 3px;font-size:13px}
-.rfk.cut{background:#fdecee;border-color:#d7263d}.rfk.cut h5{color:#b0152b}
-.rfk.err{background:#fff2e5;border-color:#e07a1f}.rfk.err h5{color:#b45309}
-.rfk.step{background:#fff8db;border-color:#d4a800}.rfk.step h5{color:#8a6d00}
-.rfk ul{margin:0;padding-left:18px}.rfk li{overflow-wrap:anywhere;white-space:pre-wrap;margin:2px 0}.rfk li .pt{font-weight:700;color:#b0152b;white-space:nowrap}
-.rfk .rfi{display:flex;gap:6px;align-items:flex-start;margin:4px 0}.rfk .rfi textarea{flex:1;min-width:0;min-height:34px;resize:none;font:inherit;font-size:14px}
-.rfk .rfi input[type=number]{width:84px;flex:none}
+/* Reflection rows */
+.rfr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 16px;padding:12px 0;border-top:2px solid var(--line)}
+.rfr:first-of-type{border-top:0}
+.rfl h4{margin:0 0 2px;font-size:15px;color:var(--blue)}
+.rfl .big{font-size:34px;font-weight:800;line-height:1.05;color:var(--ink)}.rfl .big.ok{color:var(--ok)}.rfl .big.bad{color:var(--bad)}
+.rfl .tg{font-size:13px;color:var(--mute)}
+.rfl .ct{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:#d7263d;color:#fff;font-weight:800;font-size:14px}
+.rfi2{display:flex;flex-direction:column;gap:8px;min-width:0;justify-content:center}
+.rit{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:8px 10px;border-radius:10px;border-left:6px solid}
+.rit.cut{background:#fdecee;border-color:#d7263d}.rit.err{background:#fff2e5;border-color:#e07a1f}.rit.step{background:#fff8db;border-color:#d4a800}
+.rit .bd{text-align:center;font-weight:800;border-radius:8px;padding:4px 2px;line-height:1.1;color:#fff;font-size:12.5px;align-self:start}
+.rit.cut .bd{background:#d7263d;font-size:24px;padding:4px 2px 2px}.rit.cut .bd small{display:block;font-size:11px;font-weight:700}
+.rit.err .bd{background:#e07a1f}.rit.step .bd{background:#b08900}
+.rit .tx{font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
+.rit .ef{margin-top:3px;font-size:14.5px;font-weight:500;color:#5b4636;overflow-wrap:anywhere;white-space:pre-wrap}.rit .ef b{color:#b45309}
+.rit.step .ef b{color:#8a6d00}
+.rit textarea{width:100%;min-height:34px;resize:none;font:inherit;font-size:14px;box-sizing:border-box}
+.rit .pin{width:100%;min-width:0;font-size:18px;font-weight:700;text-align:center;box-sizing:border-box}
+.rit .x{align-self:start}
+.rfnone{color:var(--mute);font-size:14px;padding:6px 2px}
+.rfleg{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute);margin-top:8px}.rfleg b{display:inline-block;padding:0 8px;border-radius:6px;color:#fff;margin-right:4px}
+@media(max-width:700px){.rfr{grid-template-columns:minmax(0,1fr)}.rfl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.rfl h4{flex:1 1 100%}.rit{grid-template-columns:70px minmax(0,1fr) auto}.rit.cut .bd{font-size:20px}}
 .rfadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rfadd button{font:inherit;font-size:13px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .rfn{margin:6px 0 0;color:var(--mute);font-size:13px}
-@media(max-width:900px){.rfside{position:static}}
-@media print{.noprint{display:none!important}.rfttl .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:20px}.rfttl .ptitle img{width:34px;height:34px;border-radius:8px}.rfttl .ptitle b{color:var(--blue)}.rfttl .ptitle span{color:var(--mute);font-size:15px}.rfd{break-inside:avoid}.rfside{position:static}.rfg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:900px){.rfside{position:static}.top.rfprof{grid-template-columns:minmax(0,1fr)!important}}
+@media print{.noprint{display:none!important}.rfttl h2{display:none}.rfttl .ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:17px;flex-wrap:wrap}.rfttl .ptitle img{width:34px;height:34px;border-radius:8px}.rfttl .ptitle b{color:var(--blue)}.rfttl .ptitle span{color:var(--mute);font-size:15px}.rfd{break-inside:avoid}.rfside{position:static}}
 </style>
 </head>
 <body>
@@ -468,14 +479,17 @@ function rfPage(a){
     const its=ST.map(k=>(a.st[k].refl||[]).filter(x=>x.date===date&&(x.ty==='real'?'real':'sim')===ty));
     const cutSum=its.flat().filter(x=>x.kind==='cut'&&x.pts!=null&&x.pts!=='').reduce((t,x)=>t+Math.abs(num(x.pts)),0);
     const sum=(tot!=null?`<span class="chip ${tot>=oT?'ok':'bad'}">คะแนนรวม <b>${tot}</b> / Target ${oT}</span>`:'')+(cutSum?`<span class="chip bad">ตัดคะแนนรวม <b>${cutSum}</b></span>`:'');
-    const blocks=ST.map((k,i)=>{const c=Y().cfg.st[k],v=sc[i],mine=its[i];
-      const lists=RK.map(([kd,lb])=>{const xs=mine.filter(x=>x.kind===kd&&(edit||(x.text||'').trim()||(x.pts!=null&&x.pts!=='')));if(!xs.length)return'';
-        return`<div class="rfk ${kd}"><h5>${kd==='cut'?'✂ ':kd==='err'?'⚠ ':'↯ '}${lb}</h5>${edit?xs.map(x=>`<div class="rfi"><textarea data-rf="${k}.${x.id}.text" rows="1" placeholder="รายละเอียด" aria-label="${lb}">${esc(x.text)}</textarea>${kd==='cut'?`<input type="number" step="any" inputmode="decimal" data-rf="${k}.${x.id}.pts" value="${x.pts==null?'':esc(x.pts)}" placeholder="ตัด (คะแนน)" title="คะแนนที่ถูกตัด เช่น 2" aria-label="คะแนนที่ถูกตัด">`:''}<button class="x" data-a="delrf" data-k="${k}" data-id="${x.id}" aria-label="ลบรายการ">✕</button></div>`).join(''):`<ul>${xs.map(x=>`<li>${esc(x.text)}${x.pts!=null&&x.pts!==''?` <span class="pt">(-${Math.abs(num(x.pts))} คะแนน)</span>`:''}</li>`).join('')}</ul>`}</div>`}).join('');
-      const has=mine.some(x=>(x.text||'').trim()||(x.pts!=null&&x.pts!==''));
-      return`<div class="rfs"><div class="rfsh"><h4>${esc(c.name)}</h4><span class="rfsc ${v==null?'':v>=c.target?'ok':'bad'}">${v!=null?`<b>${v}</b> / Target ${c.target}`:'ไม่มีคะแนนวันนี้'}</span></div>${lists}${!has&&!edit?'<p class="rfn">ยังไม่ได้บันทึก</p>':''}${edit?`<div class="rfadd noprint">${RK.map(([kd,lb])=>`<button type="button" data-a="addrf" data-k="${k}" data-d="${date}" data-ty="${ty}" data-kd="${kd}">+ ${lb.replace(/ \(.*\)/,'')}</button>`).join('')}</div>`:''}</div>`}).join('');
-    return`<section class="card rfd ${ty}"><div class="rfh"><b class="rfdate">${fmt(date)}</b><span class="rfb ${ty}">${ty==='real'?'■ แข่งขันจริง':'◆ จำลองแข่งขัน'}</span><span class="rfsum">${sum}</span></div><div class="rfg">${blocks}</div></section>`}).join('');
+    const blocks=ST.map((k,i)=>{const c=Y().cfg.st[k],v=sc[i],mine=its[i],ord={cut:0,err:1,step:2};
+      const shown=mine.filter(x=>edit||(x.text||'').trim()||(x.eff||'').trim()||(x.pts!=null&&x.pts!=='')).sort((p,q)=>ord[p.kind]-ord[q.kind]);
+      const cs=mine.filter(x=>x.kind==='cut'&&x.pts!=null&&x.pts!=='').reduce((t,x)=>t+Math.abs(num(x.pts)),0);
+      const rows=shown.map(x=>{const kd=x.kind,pt=x.pts!=null&&x.pts!==''?Math.abs(num(x.pts)):null;
+        if(edit)return`<div class="rit ${kd}"><div class="bd">${kd==='cut'?`<input class="pin" type="number" step="any" inputmode="decimal" data-rf="${k}.${x.id}.pts" value="${pt==null?'':pt}" placeholder="-?" title="คะแนนที่ถูกตัด" aria-label="คะแนนที่ถูกตัด"><small>คะแนน</small>`:kd==='err'?'⚠ ทำพลาด':'↯ ผิด Step'}</div><div><textarea data-rf="${k}.${x.id}.text" rows="1" placeholder="${kd==='cut'?'โดนตัดเรื่องอะไร':kd==='err'?'ทำพลาดเรื่องอะไร':'ผิด Step อะไร'}" aria-label="รายละเอียด">${esc(x.text)}</textarea>${kd!=='cut'?`<textarea data-rf="${k}.${x.id}.eff" rows="1" placeholder="ส่งผลอย่างไร" aria-label="ส่งผลอย่างไร" style="margin-top:4px">${esc(x.eff||'')}</textarea>`:''}</div><button class="x" data-a="delrf" data-k="${k}" data-id="${x.id}" aria-label="ลบรายการ">✕</button></div>`;
+        return`<div class="rit ${kd}"><div class="bd">${kd==='cut'?(pt!=null?`-${pt}<small>คะแนน</small>`:'ตัดคะแนน'):kd==='err'?'⚠ ทำพลาด':'↯ ผิด Step'}</div><div><div class="tx">${esc(x.text)}</div>${kd!=='cut'&&(x.eff||'').trim()?`<div class="ef"><b>→ ส่งผล:</b> ${esc(x.eff)}</div>`:''}</div><span></span></div>`}).join('');
+      const add=edit?`<div class="rfadd noprint">${RK.map(([kd,lb])=>`<button type="button" data-a="addrf" data-k="${k}" data-d="${date}" data-ty="${ty}" data-kd="${kd}">+ ${lb.replace(/ \(.*\)/,'')}</button>`).join('')}</div>`:'';
+      return`<div class="rfr"><div class="rfl"><h4>${esc(c.name)}</h4>${v!=null?`<div class="big ${v>=c.target?'ok':'bad'}">${v}</div><div class="tg">เป้า ${c.target}</div>`:'<div class="tg">ไม่มีคะแนนวันนี้</div>'}${cs?`<span class="ct">ตัด -${cs}</span>`:''}</div><div class="rfi2">${rows||(edit?'':'<div class="rfnone">ไม่มีบันทึก</div>')}${add}</div></div>`}).join('');
+    return`<section class="card rfd ${ty}"><div class="rfh"><b class="rfdate">${fmt(date)}</b><span class="rfb ${ty}">${ty==='real'?'■ แข่งขันจริง':'◆ จำลองแข่งขัน'}</span><span class="rfsum">${sum}</span></div><div class="rfgrp">${blocks}</div></section>`}).join('');
   const nd=t=>Object.keys(keys).filter(q=>q.endsWith('|'+t)).length,ctot=ST.reduce((t,k)=>t+(a.st[k].refl||[]).filter(x=>x.date.startsWith(y)&&x.kind==='cut').reduce((u,x)=>u+Math.abs(num(x.pts)),0),0),ni=ST.reduce((t,k)=>t+(a.st[k].refl||[]).filter(x=>x.date.startsWith(y)&&((x.text||'').trim())).length,0);
-  return`<div class="top rfprof"><div class="rfside">${profCard(a)}</div><div class="rfmain"><div class="card rfttl"><div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>Reflection ปี ${y}</span></div><h2>Reflection วันจำลองแข่งขัน / แข่งขันจริง — ปี ${y}</h2><div class="stats"><span class="chip sim">◆ จำลองแข่งขัน <b>${nd('sim')}</b> วัน</span><span class="chip real">■ แข่งขันจริง <b>${nd('real')}</b> วัน</span><span class="chip">รายการที่บันทึก <b>${ni}</b></span>${ctot?`<span class="chip bad">ตัดคะแนนรวมที่บันทึก <b>${ctot}</b></span>`:''}</div><div class="rftabs noprint">${tabs}</div></div>`+(cards||`<div class="card empty">ยังไม่มีวันจำลองแข่งขันหรือแข่งขันจริงในปี ${y}${edit?'<br><span class="hint">ลงคะแนนแบบ ◆ จำลองแข่งขัน หรือ ■ แข่งขันจริง ที่หน้าคะแนนก่อน แล้ววันนั้นจะขึ้นที่หน้านี้ให้บันทึก Reflection</span>':''}</div>`)+'</div></div>'}
+  return`<div class="top rfprof"><div class="rfside">${profCard(a)}<div class="card rfttl"><div class="ptitle"><img src="${$('#logo').src}"><b>${esc(D.title)}</b><span>Reflection ปี ${y}</span></div><h2>Reflection วันจำลองแข่งขัน / แข่งขันจริง — ปี ${y}</h2><div class="stats"><span class="chip sim">◆ จำลองแข่งขัน <b>${nd('sim')}</b> วัน</span><span class="chip real">■ แข่งขันจริง <b>${nd('real')}</b> วัน</span><span class="chip">รายการที่บันทึก <b>${ni}</b></span>${ctot?`<span class="chip bad">ตัดคะแนนรวมที่บันทึก <b>${ctot}</b></span>`:''}</div><div class="rftabs noprint">${tabs}</div><div class="rfleg"><span><b style="background:#d7263d">-N</b>โดนตัดคะแนน</span><span><b style="background:#e07a1f">⚠ ทำพลาด</b>พลาดเรื่องอะไร + ส่งผลอย่างไร</span><span><b style="background:#b08900">↯ ผิด Step</b>ผิดขั้นตอนซ้อม (อาจไม่โดนตัด)</span></div></div></div><div class="rfmain">`+(cards||`<div class="card empty">ยังไม่มีวันจำลองแข่งขันหรือแข่งขันจริงในปี ${y}${edit?'<br><span class="hint">ลงคะแนนแบบ ◆ จำลองแข่งขัน หรือ ■ แข่งขันจริง ที่หน้าคะแนนก่อน แล้ววันนั้นจะขึ้นที่หน้านี้ให้บันทึก Reflection</span>':''}</div>`)+'</div></div>'}
 function simTable(a){const y=ui.y,rows=[];
   for(let m=0;m<12;m++){const pre=y+'-'+pad2(m+1);let any=false;
     const cells=ST.map(k=>{const sc=a.st[k].scores,mm=f=>{const o=f(sc);return Object.keys(o).filter(d=>d.startsWith(pre)).map(d=>o[d])},nv=mm(latest),sv=mm(simBy),rv=mm(realBy);
@@ -536,7 +550,7 @@ document.addEventListener('change',e=>{
   else if(d.sum){const[k,i,f]=d.sum.split('.');a.sum[k][i][f]=f==='l'?t.value:num(t.value)}
   else if(d.s){const[k,f]=d.s.split('.');a.st[k][f]=t.value}
   else if(d.cfg){const[k,f]=d.cfg.split('.');const c=k==='o'?Y().cfg.overall:Y().cfg.st[k];c[f]=f==='name'?t.value:num(t.value)}
-  else if(d.rf){const[k,id,f]=d.rf.split('.'),x=(a.st[k].refl||[]).find(z=>z.id===id);if(x){if(f==='pts')x.pts=t.value===''?'':num(t.value);else x.text=t.value.slice(0,500)}}
+  else if(d.rf){const[k,id,f]=d.rf.split('.'),x=(a.st[k].refl||[]).find(z=>z.id===id);if(x){if(f==='pts')x.pts=t.value===''?'':num(t.value);else if(f==='eff')x.eff=t.value.slice(0,500);else x.text=t.value.slice(0,500)}}
   else if(d.i){const[k,id,f]=d.i.split('.');const x=a.st[k].issues.find(z=>z.id===id);let val=t.value;
     if(f==='date'){val=parseD(val);if(!val||val.slice(0,4)!==ui.y){alert('วันที่ไม่ถูกต้อง ใช้ วว/ดด/ปปปป และต้องอยู่ในปี '+ui.y);return render()}}
     if(x)x[f]=val;if(f==='date'){save();return render()}}
@@ -654,12 +668,13 @@ function doPhoto(f){
 }
 const PW=1527,PH=1062;let _pe=false;
 window.addEventListener('beforeprint',()=>{
-  _pe=_pe||edit;edit=false;if(ui.v==='rf'){render();return}PRT=true;render();
+  _pe=_pe||edit;edit=false;PRT=true;render();
   document.documentElement.classList.add('pm');
   const m=$('main');m.style.transformOrigin='0 0';
   const f=z=>{m.style.width=(PW/z)+'px';m.style.transform='scale('+z+')';return m.offsetHeight*z};
   let z=1,h=f(1);
-  if(h>PH){let lo=.15,hi=1;for(let i=0;i<14;i++){z=(lo+hi)/2;if(f(z)<=PH)lo=z;else hi=z}z=lo;h=f(z)}
+  if(ui.v==='rf'){let lo=.35,hi=1.6;for(let i=0;i<14;i++){z=(lo+hi)/2;if(f(z)<=PH)lo=z;else hi=z}z=lo;h=f(z)}
+  else if(h>PH){let lo=.15,hi=1;for(let i=0;i<14;i++){z=(lo+hi)/2;if(f(z)<=PH)lo=z;else hi=z}z=lo;h=f(z)}
   document.body.style.height=Math.min(Math.ceil(h),PH)+'px';
 });
 window.addEventListener('afterprint',()=>{
