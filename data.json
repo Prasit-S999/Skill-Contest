@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1798590809638,
+ "updated": 1798590825827,
  "years": {
   "2026": {
    "cfg": {
@@ -2123,8 +2123,8 @@
          "id": "my9eisiv9vt",
          "date": "2026-12-27",
          "problem": "เขียน Output ผิดหลอด",
-         "counter": "",
-         "pic": ""
+         "counter": "ให้เขียน Address ก่อนเริ่มเสมอ",
+         "pic": "Prasit"
         }
        ],
        "refl": [
