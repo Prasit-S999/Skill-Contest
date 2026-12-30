@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1798589834996,
+ "updated": 1798589858431,
  "years": {
   "2026": {
    "cfg": {
@@ -2039,6 +2039,34 @@
          "score": null,
          "training": true,
          "t": 1798254235876
+        },
+        {
+         "id": "my9dyh7u4oq",
+         "date": "2026-12-27",
+         "score": null,
+         "training": true,
+         "t": 1798589848746
+        },
+        {
+         "id": "my9dyixkyq5",
+         "date": "2026-12-28",
+         "score": null,
+         "training": true,
+         "t": 1798589850968
+        },
+        {
+         "id": "my9dyjyjzw1",
+         "date": "2026-12-29",
+         "score": null,
+         "training": true,
+         "t": 1798589852299
+        },
+        {
+         "id": "my9dykz35k4",
+         "date": "2026-12-30",
+         "score": null,
+         "training": true,
+         "t": 1798589853615
         }
        ],
        "issues": [
@@ -2516,6 +2544,34 @@
          "score": null,
          "training": true,
          "t": 1798254235876
+        },
+        {
+         "id": "my9dyh7uzvs",
+         "date": "2026-12-27",
+         "score": null,
+         "training": true,
+         "t": 1798589848746
+        },
+        {
+         "id": "my9dyixkjb2",
+         "date": "2026-12-28",
+         "score": null,
+         "training": true,
+         "t": 1798589850968
+        },
+        {
+         "id": "my9dyjyjaas",
+         "date": "2026-12-29",
+         "score": null,
+         "training": true,
+         "t": 1798589852299
+        },
+        {
+         "id": "my9dykz3bke",
+         "date": "2026-12-30",
+         "score": null,
+         "training": true,
+         "t": 1798589853615
         }
        ],
        "issues": [
@@ -2963,6 +3019,34 @@
          "score": null,
          "training": true,
          "t": 1798254235876
+        },
+        {
+         "id": "my9dyh7ul36",
+         "date": "2026-12-27",
+         "score": null,
+         "training": true,
+         "t": 1798589848746
+        },
+        {
+         "id": "my9dyixk8d1",
+         "date": "2026-12-28",
+         "score": null,
+         "training": true,
+         "t": 1798589850968
+        },
+        {
+         "id": "my9dyjyjq35",
+         "date": "2026-12-29",
+         "score": null,
+         "training": true,
+         "t": 1798589852299
+        },
+        {
+         "id": "my9dykz32uk",
+         "date": "2026-12-30",
+         "score": null,
+         "training": true,
+         "t": 1798589853615
         }
        ],
        "issues": [
