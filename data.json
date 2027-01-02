@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1798858209839,
+ "updated": 1798858224646,
  "years": {
   "2026": {
    "cfg": {
@@ -6455,21 +6455,45 @@
       "ts": {
        "mus": "28",
        "winner": "34",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqm4z79x",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858220435
+        }
+       ],
        "issues": [],
        "refl": []
       },
       "aw": {
        "mus": "23",
        "winner": "23",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqm4zjiu",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858220435
+        }
+       ],
        "issues": [],
        "refl": []
       },
       "pm": {
        "mus": "21",
        "winner": "22",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqm4zz6t",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858220435
+        }
+       ],
        "issues": [],
        "refl": []
       }
