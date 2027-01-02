@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1798858224646,
+ "updated": 1798858229641,
  "years": {
   "2026": {
    "cfg": {
@@ -6544,21 +6544,45 @@
       "ts": {
        "mus": "38",
        "winner": "48",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqq1byh4",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858225487
+        }
+       ],
        "issues": [],
        "refl": []
       },
       "aw": {
        "mus": "24",
        "winner": "22",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqq1bzab",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858225487
+        }
+       ],
        "issues": [],
        "refl": []
       },
       "pm": {
        "mus": "20",
        "winner": "25",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqq1bo7b",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858225487
+        }
+       ],
        "issues": [],
        "refl": []
       }
@@ -6609,21 +6633,45 @@
       "ts": {
        "mus": "38",
        "winner": "48",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqshxlx3",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858228677
+        }
+       ],
        "issues": [],
        "refl": []
       },
       "aw": {
        "mus": "24",
        "winner": "22",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqshx6q1",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858228677
+        }
+       ],
        "issues": [],
        "refl": []
       },
       "pm": {
        "mus": "20",
        "winner": "25",
-       "scores": [],
+       "scores": [
+        {
+         "id": "mydtqshxqt2",
+         "date": "2027-01-01",
+         "score": null,
+         "holiday": true,
+         "t": 1798858228677
+        }
+       ],
        "issues": [],
        "refl": []
       }
