@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1798858243191,
+ "updated": 1798858275730,
  "years": {
   "2026": {
    "cfg": {
@@ -6383,13 +6383,6 @@
        "winner": "23",
        "scores": [
         {
-         "id": "mydtqagw68v",
-         "date": "2027-01-02",
-         "score": null,
-         "holiday": true,
-         "t": 1798858205312
-        },
-        {
          "id": "mydtqxe2enq",
          "date": "2027-01-01",
          "score": null,
@@ -6404,13 +6397,6 @@
        "mus": "21",
        "winner": "22",
        "scores": [
-        {
-         "id": "mydtqagwytw",
-         "date": "2027-01-02",
-         "score": null,
-         "holiday": true,
-         "t": 1798858205312
-        },
         {
          "id": "mydtqxe20oq",
          "date": "2027-01-01",
