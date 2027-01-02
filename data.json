@@ -1,6 +1,6 @@
 {
  "pw": "1234",
- "updated": 1798858275730,
+ "updated": 1798858289248,
  "years": {
   "2026": {
    "cfg": {
@@ -6640,6 +6640,13 @@
          "score": null,
          "holiday": true,
          "t": 1798858228677
+        },
+        {
+         "id": "mydtrzft4kk",
+         "date": "2027-01-02",
+         "score": null,
+         "holiday": true,
+         "t": 1798858284329
         }
        ],
        "issues": [],
@@ -6655,6 +6662,13 @@
          "score": null,
          "holiday": true,
          "t": 1798858228677
+        },
+        {
+         "id": "mydtrzftpi5",
+         "date": "2027-01-02",
+         "score": null,
+         "holiday": true,
+         "t": 1798858284329
         }
        ],
        "issues": [],
@@ -6670,6 +6684,13 @@
          "score": null,
          "holiday": true,
          "t": 1798858228677
+        },
+        {
+         "id": "mydtrzfthc3",
+         "date": "2027-01-02",
+         "score": null,
+         "holiday": true,
+         "t": 1798858284329
         }
        ],
        "issues": [],
